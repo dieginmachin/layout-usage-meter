@@ -10,3 +10,4 @@ mac/build
 video/.thumbnails
 video/.waveform-cache
 video/.media
+*.zip
