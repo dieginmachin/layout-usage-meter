@@ -79,7 +79,9 @@ const TEMPLATE = `
 
 export function mountIsland(root, opts = {}) {
   const host = opts.host || 'web';
-  const native = (msg) => { try { window.webkit.messageHandlers.lum.postMessage(msg); return true; } catch { return false; } };
+  // Hosts outside a plain page (the Mac app, the browser extension) get messages: size, reveal, token.
+  const native = (msg) => { if (opts.bridge) { opts.bridge(msg); return true; } try { window.webkit.messageHandlers.lum.postMessage(msg); return true; } catch { return false; } };
+  const embedded = host === 'mac' || host === 'ext';
   root.classList.add('lum', `host-${host}`);
   root.innerHTML = TEMPLATE;
   const q = (s) => root.querySelector(s);
@@ -137,7 +139,7 @@ export function mountIsland(root, opts = {}) {
     const target = stage.clientWidth / 2 - (24 + i * 154 + 66);
     setCam(Math.max(homeCam(), Math.min(0, target)));
     const e = ledger.emails[i];
-    if (host === 'mac' && e && e.url) native({ type: 'reveal', url: e.url });
+    if (embedded && e && e.url) native({ type: 'reveal', url: e.url });
   }
 
   /* ---------- focus ---------- */
@@ -286,7 +288,7 @@ export function mountIsland(root, opts = {}) {
       <div class="sum">${ring(50, 7, s, !!offlineAt)}<div><span class="num big${bump}">${s.left}</span> <span class="dim">of ${s.total} fresh</span><small>${mode === 'sections' ? `${s.keys.length} section layouts · ${s.cap} uses each` : `${s.keys.length} email templates · ${s.cap} uses each`} per ${cfg.window} emails</small></div></div></div>
       <div class="bar">${famBar}<b style="flex:1;background:transparent"></b></div>
       <div class="list">${list}</div>
-      <div class="of"><span>Tap any layout to find it ${host === 'mac' ? 'in Figma' : 'on the canvas'}</span><span><kbd>⌘⇧L</kbd></span></div>`;
+      <div class="of"><span>Tap any layout to find it ${embedded ? 'in Figma' : 'on the canvas'}</span><span><kbd>⌘⇧L</kbd></span></div>`;
     const nl = island.querySelector('.list');
     if (nl) nl.scrollTop = keep;
   }
@@ -309,7 +311,7 @@ export function mountIsland(root, opts = {}) {
     const has = ledger.emails.length > 0;
     Lsetup.innerHTML = `<div class="t"><h3>Watch a file</h3><button type="button" class="x" data-go="${has ? 'open' : 'rest'}" aria-label="Close">✕</button></div>
       <p>Paste the Figma file your emails live in. The Island reads the frames that look like emails, straight from Figma. Read only.</p>
-      <label>Figma file link<input name="link" placeholder="https://www.figma.com/design/…" autocomplete="off" value="${source && source.kind === 'figma' ? esc('https://www.figma.com/design/' + source.key) : ''}"></label>
+      <label>Figma file link<input name="link" placeholder="https://www.figma.com/design/…" autocomplete="off" value="${source && source.kind === 'figma' ? esc('https://www.figma.com/design/' + source.key) : esc(opts.fileUrl || '')}"></label>
       <label>Personal access token<input name="token" type="password" placeholder="${token ? 'Saved. Paste a new one to replace it.' : 'figd_…  (scope: File content, read)'}" autocomplete="off"></label>
       ${setupErr ? `<div class="err" role="alert">${esc(setupErr)}</div>` : ''}
       <button class="go" ${busy ? 'disabled' : ''}>${busy ? 'Counting…' : 'Watch this file'}</button>
@@ -338,12 +340,12 @@ export function mountIsland(root, opts = {}) {
   }
   // The Mac panel resizes itself around the Island.
   function sync() {
-    if (host !== 'mac') return;
+    if (!embedded) return;
     const cs = getComputedStyle(island);
     const W = { rest: 226, peek: 384, open: 404, focus: 404, setup: 404 }, H = { rest: 38, peek: 318, open: 580, focus: 262, setup: 400 }, st = island.dataset.s;
     const w = parseFloat(island.style.getPropertyValue('--w')) || W[st] || 226, h = parseFloat(island.style.getPropertyValue('--h')) || parseFloat(cs.getPropertyValue('--h')) || H[st] || 38;
     root.style.setProperty('--ih', h + 'px');
-    native({ type: 'size', w, h, toast: toastEl.classList.contains('on'), state: island.dataset.s });
+    if (host === 'mac') native({ type: 'size', w, h, toast: toastEl.classList.contains('on'), state: island.dataset.s });
   }
   function go(st) {
     if (st === 'setup') { setupErr = ''; }
@@ -468,7 +470,7 @@ export function mountIsland(root, opts = {}) {
     const act = t.closest('[data-act]');
     if (act) {
       const a = act.dataset.act;
-      if (a === 'reveal') { if (host === 'mac') { ev.preventDefault(); native({ type: 'reveal', url: act.getAttribute('href') }); } return; }
+      if (a === 'reveal') { if (embedded) { ev.preventDefault(); native({ type: 'reveal', url: act.getAttribute('href') }); } return; }
       ev.stopPropagation();
       if (a === 'pick') { focus.pick = focus.pick === act.dataset.v ? null : act.dataset.v; applyFocus(); }
       else if (a === 'apply') doSwap();
@@ -512,7 +514,7 @@ export function mountIsland(root, opts = {}) {
     setupErr = '';
     try {
       await loadFigma(link, tok);
-      if (host === 'mac') native({ type: 'token', value: tok });
+      if (embedded) native({ type: 'token', value: tok });
       go('rest');
     } catch (e) { setupErr = e.message === 'Failed to fetch' || e.message === 'Load failed' ? 'Could not reach Figma. Check your connection.' : e.message; renderRest(); renderSetup(); }
   });
@@ -520,6 +522,9 @@ export function mountIsland(root, opts = {}) {
   island.addEventListener('mouseenter', () => { clearTimeout(hoverT); if (island.dataset.s === 'rest' && !focus && !busy && ledger.emails.length) hoverT = setTimeout(() => { renderPeek(); go('peek'); }, 150); });
   island.addEventListener('mouseleave', () => { clearTimeout(hoverT); if (island.dataset.s === 'peek') hoverT = setTimeout(() => go('rest'), 400); });
   const onKey = (e) => {
+    const toggleKey = (e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'l';
+    // On a host page (Figma in the browser) keys belong to the page unless the Island has focus.
+    if (opts.keyScope && !toggleKey && !opts.keyScope(e)) return;
     if (e.target.matches && e.target.matches('input,textarea')) { if (e.key === 'Escape' && island.dataset.s === 'setup') go(ledger.emails.length ? 'open' : 'rest'); return; }
     if (focus && e.key === 'ArrowRight') { e.preventDefault(); stepFocus(1); }
     else if (focus && e.key === 'ArrowLeft') { e.preventDefault(); stepFocus(-1); }
@@ -555,6 +560,8 @@ export function mountIsland(root, opts = {}) {
     go, toggle, refresh, loadSample, loadFiles, loadFigma, startFocus, stepFocus, endFocus, stayHere, goBack, undo,
     pick: (k) => { if (focus) { focus.pick = k; applyFocus(); } }, apply: doSwap, addNext: () => q('[data-ctl=add]') ? q('[data-ctl=add]').click() : null,
     setAway: (a) => { stage.classList.toggle('away', !!a); }, setToken: (t) => { token = t || ''; },
+    setFileUrl: (u) => { opts.fileUrl = u; if (island.dataset.s === 'setup') renderSetup(); },
+    clear: () => { raw = []; over = {}; source = null; pending = []; focus = null; rebuild(); renderAll(); go('rest'); },
     get state() { return { s: island.dataset.s, mode, focus: focus && { m: focus.m, n: focus.n, k: focus.k, pick: focus.pick, matches: focus.list ? focus.list.length : 0 }, emails: ledger.emails.length, source, sections: ledger.emails.length ? stats('sections') : null, templates: ledger.emails.length ? stats('emails') : null, chip: chip.classList.contains('on'), toast: toastEl.classList.contains('on') ? q('.toast .msg').textContent : '', cam }; },
     destroy() { document.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize); },
   };
