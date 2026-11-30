@@ -1,0 +1,21 @@
+{"name":"Emails","document":{"id":"0:0","type":"DOCUMENT","children":[{"id":"0:1","type":"CANVAS","name":"Northfield","children":[
+ {"id":"9:1","type":"SECTION","name":"Campaigns 2026","absoluteBoundingBox":{"x":0,"y":0,"width":3000,"height":3000},"children":[
+  {"id":"1:1","type":"FRAME","name":"2026-11-24 Black Friday (EN)","absoluteBoundingBox":{"x":0,"y":0,"width":600,"height":1800},"children":[
+    {"id":"1:2","type":"FRAME","name":"Header","absoluteBoundingBox":{"x":0,"y":0,"width":600,"height":80},"children":[]},
+    {"id":"1:3","type":"FRAME","name":"Hero","absoluteBoundingBox":{"x":0,"y":80,"width":600,"height":500},"children":[]},
+    {"id":"1:4","type":"FRAME","name":"Product grid","absoluteBoundingBox":{"x":0,"y":580,"width":600,"height":400},"children":[
+      {"id":"1:41","type":"FRAME","name":"Card","absoluteBoundingBox":{"x":0,"y":580,"width":200,"height":400},"children":[{"id":"1:411","type":"RECTANGLE","name":"img","fills":[{"type":"IMAGE"}],"absoluteBoundingBox":{"x":0,"y":580,"width":200,"height":200}}]},
+      {"id":"1:42","type":"FRAME","name":"Card","absoluteBoundingBox":{"x":200,"y":580,"width":200,"height":400},"children":[{"id":"1:421","type":"RECTANGLE","name":"img","fills":[{"type":"IMAGE"}],"absoluteBoundingBox":{"x":200,"y":580,"width":200,"height":200}}]},
+      {"id":"1:43","type":"FRAME","name":"Card","absoluteBoundingBox":{"x":400,"y":580,"width":200,"height":400},"children":[{"id":"1:431","type":"RECTANGLE","name":"img","fills":[{"type":"IMAGE"}],"absoluteBoundingBox":{"x":400,"y":580,"width":200,"height":200}}]}
+    ]},
+    {"id":"1:5","type":"FRAME","name":"Footer","absoluteBoundingBox":{"x":0,"y":980,"width":600,"height":200},"children":[]},
+    {"id":"1:6","type":"FRAME","name":"Spacer","absoluteBoundingBox":{"x":0,"y":560,"width":600,"height":20},"children":[]}
+  ]},
+  {"id":"2:1","type":"FRAME","name":"Founder letter","absoluteBoundingBox":{"x":700,"y":0,"width":600,"height":1200},"children":[
+    {"id":"2:2","type":"FRAME","name":"Frame 12","absoluteBoundingBox":{"x":700,"y":0,"width":600,"height":80},"children":[{"id":"2:21","type":"RECTANGLE","name":"Rectangle 1","fills":[{"type":"IMAGE"}],"absoluteBoundingBox":{"x":930,"y":20,"width":140,"height":40}}]},
+    {"id":"2:3","type":"FRAME","name":"Frame 13","absoluteBoundingBox":{"x":700,"y":80,"width":600,"height":700},"children":[{"id":"2:31","type":"TEXT","name":"t","characters":"I started this company in a shed with a second-hand roaster. This month I wanted to write plainly about what we are working on and what we got wrong. Thank you for reading.","style":{"fontSize":16},"absoluteBoundingBox":{"x":740,"y":100,"width":520,"height":600}}]},
+    {"id":"2:4","type":"FRAME","name":"Frame 14","absoluteBoundingBox":{"x":700,"y":780,"width":600,"height":120},"children":[{"id":"2:41","type":"TEXT","name":"t","characters":"No longer want these? Unsubscribe","style":{"fontSize":12},"absoluteBoundingBox":{"x":740,"y":800,"width":520,"height":20}}]}
+  ]},
+  {"id":"3:1","type":"FRAME","name":"Moodboard","absoluteBoundingBox":{"x":1400,"y":0,"width":1600,"height":900},"children":[{"id":"3:2","type":"RECTANGLE","name":"x","absoluteBoundingBox":{"x":1400,"y":0,"width":100,"height":100}}]}
+ ]}
+]}]}}

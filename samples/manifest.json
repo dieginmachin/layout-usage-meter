@@ -1,0 +1,293 @@
+{
+  "brand": "Northfield Coffee (sample brand, invented)",
+  "emails": [
+    {
+      "file": "2026-06-02-summer-menu-is-here.html",
+      "expected": [
+        "header",
+        "image",
+        "text",
+        "grid-2",
+        "social",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-06-09-what-2-000-mornings-taste-like.html",
+      "expected": [
+        "header",
+        "hero",
+        "reviews",
+        "grid-3",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-06-16-how-the-subscription-works.html",
+      "expected": [
+        "header",
+        "hero",
+        "columns-3",
+        "reviews",
+        "cta",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-06-23-a-note-from-the-roastery.html",
+      "expected": [
+        "header",
+        "text",
+        "cta",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-06-30-meet-the-farm-behind-dark-barn.html",
+      "expected": [
+        "header",
+        "hero",
+        "feature",
+        "feature",
+        "reviews",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-07-07-cold-brew-season.html",
+      "expected": [
+        "header",
+        "image",
+        "text",
+        "grid-2",
+        "social",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-07-14-why-we-roast-on-mondays.html",
+      "expected": [
+        "header",
+        "hero",
+        "text",
+        "cta",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-07-21-four-days-15-off.html",
+      "expected": [
+        "header",
+        "offer",
+        "hero",
+        "grid-2",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-07-28-the-reviews-are-in.html",
+      "expected": [
+        "header",
+        "hero",
+        "reviews",
+        "grid-3",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-08-04-three-steps-to-better-mornings.html",
+      "expected": [
+        "header",
+        "hero",
+        "columns-3",
+        "reviews",
+        "cta",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-08-11-inside-the-roastery.html",
+      "expected": [
+        "header",
+        "hero",
+        "feature",
+        "feature",
+        "reviews",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-08-18-we-got-something-wrong.html",
+      "expected": [
+        "header",
+        "text",
+        "cta",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-08-25-back-to-routine.html",
+      "expected": [
+        "header",
+        "image",
+        "text",
+        "grid-2",
+        "social",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-09-01-september-at-the-roastery.html",
+      "expected": [
+        "header",
+        "hero",
+        "text",
+        "cta",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-09-08-free-shipping-this-week.html",
+      "expected": [
+        "header",
+        "offer",
+        "hero",
+        "grid-2",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-09-15-gift-a-subscription.html",
+      "expected": [
+        "header",
+        "hero",
+        "columns-3",
+        "reviews",
+        "cta",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-09-22-orchard-espresso-is-here.html",
+      "expected": [
+        "header",
+        "hero",
+        "feature",
+        "feature",
+        "reviews",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-09-29-a-slower-october.html",
+      "expected": [
+        "header",
+        "hero",
+        "text",
+        "cta",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-10-06-new-orchard-espresso.html",
+      "expected": [
+        "header",
+        "hero",
+        "grid-3",
+        "cta",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-10-13-back-in-stock.html",
+      "expected": [
+        "header",
+        "hero",
+        "grid-3",
+        "cta",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-10-20-autumn-sale-20-off.html",
+      "expected": [
+        "header",
+        "offer",
+        "hero",
+        "grid-2",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-10-27-staff-picks-for-november.html",
+      "expected": [
+        "header",
+        "hero",
+        "grid-3",
+        "cta",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-11-03-how-to-store-your-beans.html",
+      "expected": [
+        "header",
+        "hero",
+        "text",
+        "cta",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-11-10-gift-guide.html",
+      "expected": [
+        "header",
+        "hero",
+        "grid-3",
+        "cta",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-11-17-early-access.html",
+      "expected": [
+        "header",
+        "hero",
+        "grid-3",
+        "cta",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-11-20-the-story-of-decaf-meadow.html",
+      "expected": [
+        "header",
+        "hero",
+        "feature",
+        "feature",
+        "reviews",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-11-24-black-friday-is-open.html",
+      "expected": [
+        "header",
+        "hero",
+        "grid-3",
+        "cta",
+        "footer"
+      ]
+    },
+    {
+      "file": "2026-11-27-last-day.html",
+      "expected": [
+        "header",
+        "hero",
+        "grid-3",
+        "cta",
+        "footer"
+      ]
+    }
+  ]
+}
