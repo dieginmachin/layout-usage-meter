@@ -1,0 +1,233 @@
+/* The Island. Everything is scoped under .lum so it can sit on any page:
+   the web app, the landing page, or the transparent panel of the Mac app. */
+.lum{
+  --bg:#f5f5f7; --surface:#ffffff; --fg:#1d1d1f; --fg2:#6e6e73; --fg3:#86868b; --line:rgba(0,0,0,.08);
+  --canvas:#e6e6ea; --frame:#ffffff; --frameInk:#d4d4da;
+  --glass:rgba(255,255,255,.62); --glassEdge:rgba(255,255,255,.8); --glassLine:rgba(0,0,0,.07);
+  --glassShadow:0 28px 70px -14px rgba(0,0,0,.3),0 2px 8px rgba(0,0,0,.08);
+  --track:rgba(0,0,0,.07); --hover:rgba(0,0,0,.045);
+  --hero:#0a84ff; --grid:#5e5ce6; --story:#30b158; --proof:#ff375f; --warn:#ff9f0a; --ok:#30b158;
+  --accent:#0071e3;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif;
+  --round:"SF Pro Rounded",ui-rounded,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --spring:cubic-bezier(.32,.72,0,1);
+  color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lum{
+  --bg:#000; --surface:#1c1c1e; --fg:#f5f5f7; --fg2:#a1a1a6; --fg3:#8e8e93; --line:rgba(255,255,255,.1);
+  --canvas:#1e1e20; --frame:#2c2c2e; --frameInk:#48484a;
+  --glass:rgba(38,38,42,.6); --glassEdge:rgba(255,255,255,.16); --glassLine:rgba(255,255,255,.09);
+  --glassShadow:0 28px 70px -14px rgba(0,0,0,.75),0 2px 8px rgba(0,0,0,.4);
+  --track:rgba(255,255,255,.1); --hover:rgba(255,255,255,.06); --accent:#2997ff; --story:#30d158; --ok:#30d158}}
+:root[data-theme="dark"] .lum{
+  --bg:#000; --surface:#1c1c1e; --fg:#f5f5f7; --fg2:#a1a1a6; --fg3:#8e8e93; --line:rgba(255,255,255,.1);
+  --canvas:#1e1e20; --frame:#2c2c2e; --frameInk:#48484a;
+  --glass:rgba(38,38,42,.6); --glassEdge:rgba(255,255,255,.16); --glassLine:rgba(255,255,255,.09);
+  --glassShadow:0 28px 70px -14px rgba(0,0,0,.75),0 2px 8px rgba(0,0,0,.4);
+  --track:rgba(255,255,255,.1); --hover:rgba(255,255,255,.06); --accent:#2997ff; --story:#30d158; --ok:#30d158}
+.lum *{box-sizing:border-box}
+.lum button{font:inherit;cursor:pointer;color:inherit}
+.lum p,.lum h3,.lum h4{margin:0;letter-spacing:-.01em}
+.lum kbd{font-family:var(--sans);font-size:11px;padding:1px 5px;border-radius:5px;background:var(--track);white-space:nowrap}
+.lum button:focus-visible,.lum input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* controls above the stage */
+.lum .ctrl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.lum .seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--track);gap:2px}
+.lum .seg button{border:0;background:transparent;border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:500}
+.lum .seg button[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.lum .cbtn{border:0;border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:500;background:var(--accent);color:#fff}
+.lum .cbtn.ghost{background:var(--track);color:var(--fg)}
+.lum .tip{text-align:center;font-size:12.5px;color:var(--fg3);margin:0 0 14px}
+
+/* stage: the Figma window */
+.lum .stage{position:relative;border-radius:22px;overflow:hidden;background:var(--canvas);height:700px;box-shadow:inset 0 0 0 .5px var(--line);--fc:var(--hero);text-align:left}
+.lum .chrome{position:absolute;inset:0 0 auto;height:40px;display:flex;align-items:center;gap:7px;padding-inline:14px;
+  background:color-mix(in srgb,var(--surface) 94%,transparent);border-bottom:.5px solid var(--line);z-index:4}
+.lum .chrome i{width:11px;height:11px;border-radius:50%;display:block}
+.lum .chrome i:nth-child(1){background:#ff5f57}.lum .chrome i:nth-child(2){background:#febc2e}.lum .chrome i:nth-child(3){background:#28c840}
+.lum .chrome span{font-size:12px;color:var(--fg2);margin-left:10px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lum .frames{position:absolute;top:350px;left:24px;display:flex;gap:22px;align-items:flex-start;transition:transform .8s var(--spring),filter .4s,opacity .4s}
+.lum .em{flex:0 0 132px;background:var(--frame);border-radius:4px;padding:8px;display:grid;gap:8px;align-content:start;box-shadow:0 1px 3px rgba(0,0,0,.08);position:relative;transition:opacity .4s,filter .4s,box-shadow .4s}
+.lum .em .cap{position:absolute;top:-20px;left:0;right:0;font-size:10px;color:var(--fg3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lum .em .cap b{color:var(--fg2);font-weight:600}
+.lum .em .cap i{font-style:normal;color:var(--accent)}
+.lum .em .hd{height:6px;width:34px;border-radius:3px;background:var(--frameInk);margin:2px auto 0}
+.lum .em .ft{height:10px;border-radius:2px;background:var(--frameInk);opacity:.45}
+.lum .em.old{opacity:.42}
+.lum .em.new{animation:lum-drop .7s var(--spring)}
+@keyframes lum-drop{from{transform:translateY(-16px);opacity:0}}
+.lum .sec{position:relative;border-radius:3px;transition:opacity .4s,box-shadow .4s,outline-color .3s;outline:2px solid transparent;outline-offset:4px}
+.lum .sec svg{display:block;width:100%;height:auto}
+.lum .stage.away .frames{filter:grayscale(1) blur(2px);opacity:.5}
+.lum .away-note{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--fg2);opacity:0;transition:opacity .3s;pointer-events:none;z-index:1;text-align:center;padding:0 24px}
+.lum .stage.away .away-note,.lum .stage.empty .away-note{opacity:1}
+
+/* spotlight */
+.lum .stage.focusing .em{opacity:.22;filter:saturate(.2)}
+.lum .stage.focusing .em.has{opacity:1;filter:none}
+.lum .stage.focusing[data-mode="sections"] .em.has .sec:not(.hit){opacity:.2}
+.lum .stage.focusing[data-mode="sections"] .em.has .hd,.lum .stage.focusing[data-mode="sections"] .em.has .ft{opacity:.2}
+.lum .sec.hit{outline-color:var(--fc);box-shadow:0 0 0 7px color-mix(in srgb,var(--fc) 16%,transparent)}
+.lum .em.hit{box-shadow:0 0 0 2px var(--fc),0 0 0 9px color-mix(in srgb,var(--fc) 16%,transparent)}
+.lum .sec.cur,.lum .em.cur{animation:lum-beam 1.6s ease-in-out infinite}
+@keyframes lum-beam{50%{box-shadow:0 0 0 2px var(--fc),0 0 0 14px color-mix(in srgb,var(--fc) 6%,transparent),0 0 40px color-mix(in srgb,var(--fc) 35%,transparent)}}
+.lum .tagf{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);font-size:10.5px;font-weight:600;white-space:nowrap;padding:3px 8px;border-radius:999px;background:var(--fc);color:#fff;opacity:0;transition:opacity .3s;pointer-events:none;z-index:2}
+.lum .sec.hit .tagf{opacity:1}
+.lum .em.hit>.tagf{opacity:1;bottom:auto;top:-44px}
+.lum .sec.preview,.lum .em.preview{outline-style:dashed!important}
+.lum .em.preview{box-shadow:0 0 0 2px transparent,0 0 0 9px color-mix(in srgb,var(--fc) 16%,transparent);outline:2px dashed var(--fc);outline-offset:4px}
+.lum .sec.preview svg,.lum .em.preview .sec svg{animation:lum-fadein .45s ease}
+@keyframes lum-fadein{from{opacity:0;transform:scale(.96)}}
+
+/* return chip + toast */
+.lum .backchip{position:absolute;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:5;
+  display:flex;align-items:center;gap:10px;border:0;padding:9px 16px 9px 12px;border-radius:999px;font-size:13px;font-weight:500;
+  background:var(--glass);backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);
+  box-shadow:var(--glassShadow),inset 0 0 0 .5px var(--glassEdge);transition:opacity .3s,transform .5s var(--spring)}
+.lum .backchip.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.lum .backchip .ar{width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px}
+.lum .toast{position:absolute;left:20px;bottom:20px;z-index:5;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 14px;border-radius:999px;font-size:13px;
+  background:var(--glass);backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);
+  box-shadow:var(--glassShadow),inset 0 0 0 .5px var(--glassEdge);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .5s var(--spring);max-width:calc(100% - 40px)}
+.lum .toast.on{opacity:1;transform:none;pointer-events:auto}
+.lum .toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lum .toast button{border:0;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;background:var(--accent);color:#fff;flex:none}
+.lum .toast button[hidden]{display:none}
+
+/* island */
+.lum .island{position:absolute;left:50%;top:52px;transform:translateX(-50%);z-index:6;
+  width:var(--w);height:var(--h);border-radius:var(--r);overflow:hidden;max-width:calc(100% - 20px);
+  background:var(--glass);backdrop-filter:blur(32px) saturate(190%);-webkit-backdrop-filter:blur(32px) saturate(190%);
+  box-shadow:var(--glassShadow),inset 0 0 0 .5px var(--glassEdge),inset 0 1px 0 var(--glassEdge);
+  transition:width .5s var(--spring),height .5s var(--spring),border-radius .5s var(--spring),opacity .35s ease,transform .45s var(--spring);
+  --w:226px;--h:38px;--r:19px}
+.lum .island::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(165deg,rgba(255,255,255,.35),rgba(255,255,255,0) 34%);mix-blend-mode:soft-light}
+.lum .island[data-s="peek"]{--w:384px;--h:318px;--r:28px}
+.lum .island[data-s="open"]{--w:404px;--h:580px;--r:30px}
+.lum .island[data-s="focus"]{--w:404px;--h:262px;--r:30px}
+.lum .island[data-s="setup"]{--w:404px;--h:400px;--r:30px}
+.lum .stage.away .island{opacity:0;transform:translateX(-50%) scale(.96)}
+.lum .layer{position:absolute;inset:0 0 auto 0;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.lum .L-rest,.lum .L-open{inset:0}
+.lum .island[data-s="rest"] .L-rest,.lum .island[data-s="peek"] .L-peek,.lum .island[data-s="open"] .L-open,.lum .island[data-s="focus"] .L-focus,.lum .island[data-s="setup"] .L-setup{opacity:1;pointer-events:auto;transition:opacity .3s ease .14s}
+
+.lum .L-rest{display:flex;align-items:center;justify-content:center;gap:9px;padding:0 14px 0 9px;font-size:13px;white-space:nowrap;width:100%;border:0;background:transparent}
+.lum .sepv{width:1px;height:16px;background:var(--glassLine);flex:none}
+.lum .wdot{width:8px;height:8px;border-radius:50%;background:var(--warn);flex:none}
+.lum .fdot{width:8px;height:8px;border-radius:50%;background:var(--fc);box-shadow:0 0 0 3px color-mix(in srgb,var(--fc) 30%,transparent);flex:none}
+.lum .num{font-family:var(--round);font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-.02em;display:inline-block}
+.lum .dim{color:var(--fg2)}
+.lum .bump{animation:lum-bump .7s var(--spring)}
+@keyframes lum-bump{30%{transform:scale(1.18)}}
+.lum .spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--track);border-top-color:var(--fg2);animation:lum-spin 1s linear infinite;flex:none}
+@keyframes lum-spin{to{transform:rotate(360deg)}}
+.lum .plus{width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:600;flex:none;line-height:1}
+
+.lum .ghead{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--fg2);font-weight:500}
+.lum .ghead .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.lum .live{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent);animation:lum-pulse 2.4s ease-in-out infinite;flex:none}
+.lum .live.off{background:var(--fg3);box-shadow:none;animation:none}
+@keyframes lum-pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 0%,transparent)}}
+
+.lum .th{flex:none;border-radius:7px;background:var(--frame);box-shadow:inset 0 0 0 .5px var(--line);display:grid;place-items:center;overflow:hidden}
+.lum .th.s{width:50px;height:36px;padding:4px}
+.lum .th.e{width:30px;height:50px;padding:3px}
+.lum .th svg{display:block;width:100%;height:100%}
+
+.lum .L-peek{padding:16px;display:grid;gap:2px;align-content:start}
+.lum .L-peek .ghead{padding:0 4px 8px}
+.lum .prow{display:flex;align-items:center;gap:11px;font-size:13px;padding:6px;border-radius:12px;border:0;background:transparent;text-align:left;width:100%}
+.lum .prow:hover{background:var(--hover)}
+.lum .grow{flex:1;min-width:0}
+.lum .grow>span:first-child,.lum .prow .grow{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lum .prow small,.lum .mrow small{display:block;color:var(--fg2);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lum .chip{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;white-space:nowrap;flex:none}
+.lum .chip.w{background:color-mix(in srgb,var(--warn) 18%,transparent);color:color-mix(in srgb,var(--warn) 62%,var(--fg))}
+.lum .chip.f{background:color-mix(in srgb,var(--ok) 16%,transparent);color:color-mix(in srgb,var(--ok) 62%,var(--fg))}
+.lum .more{margin-top:6px;border:0;background:var(--track);border-radius:12px;padding:9px;font-size:13px;font-weight:500}
+
+.lum .L-open{display:grid;grid-template-rows:auto auto 1fr auto}
+.lum .oh{padding:16px 18px 12px;display:grid;gap:12px}
+.lum .oh .t{display:flex;align-items:center;gap:8px;min-width:0}
+.lum .oh h3{font-size:17px;font-weight:600;white-space:nowrap}
+.lum .oh .t .dim{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.lum .x{margin-left:auto;border:0;width:26px;height:26px;border-radius:50%;background:var(--track);font-size:13px;line-height:1;color:var(--fg2);flex:none}
+.lum .x.gear{margin-left:auto}.lum .x.gear+.x{margin-left:0}
+.lum .iseg{display:flex;padding:2px;border-radius:9px;background:var(--track)}
+.lum .iseg button{flex:1;border:0;background:transparent;border-radius:7px;padding:5px;font-size:12.5px;font-weight:500}
+.lum .iseg button[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.lum .sum{display:flex;align-items:center;gap:14px}
+.lum .sum .big{font-size:32px;line-height:1}
+.lum .sum small{display:block;font-size:12px;color:var(--fg2)}
+.lum .bar{display:flex;height:8px;border-radius:6px;overflow:hidden;background:var(--track);gap:2px;margin:0 18px}
+.lum .bar b{display:block;height:100%;transition:flex-basis .6s var(--spring)}
+.lum .list{overflow:auto;padding:8px 12px 6px;display:grid;gap:2px;align-content:start;scrollbar-width:thin;min-height:0}
+.lum .grp{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--fg3);display:flex;justify-content:space-between;margin:10px 6px 2px}
+.lum .mrow{display:flex;align-items:center;gap:12px;padding:7px 6px;border-radius:12px;border:0;background:transparent;text-align:left;width:100%;position:relative}
+.lum .mrow:hover{background:var(--hover)}
+.lum .mrow .l{display:flex;justify-content:space-between;font-size:13px;gap:8px;margin-bottom:5px}
+.lum .mrow .l span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.lum .tr{height:6px;display:flex;gap:2px;margin-bottom:4px}
+.lum .tr b{flex:1;height:100%;border-radius:3px;background:var(--track);transition:background .4s}
+.lum .eye{opacity:0;font-size:11px;font-weight:600;color:var(--accent);transition:opacity .2s;flex:none}
+.lum .mrow:hover .eye,.lum .mrow:focus-visible .eye{opacity:1}
+.lum .mrow.hl{animation:lum-hl 1.4s ease}
+@keyframes lum-hl{0%,40%{background:color-mix(in srgb,var(--accent) 13%,transparent)}}
+.lum .of{padding:10px 18px 14px;font-size:11px;color:var(--fg3);display:flex;justify-content:space-between;gap:8px;border-top:.5px solid var(--glassLine)}
+
+.lum .L-focus{padding:14px 16px;display:grid;gap:12px;align-content:start}
+.lum .fh{display:flex;align-items:center;gap:12px}
+.lum .fh h4{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lum .fh small{display:block;font-size:12px;color:var(--fg2);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lum .step{display:flex;align-items:center;gap:4px;margin-left:auto;flex:none}
+.lum .step button{border:0;width:28px;height:28px;border-radius:50%;background:var(--track);font-size:14px}
+.lum .step .num{min-width:38px;text-align:center;font-size:13px}
+.lum .here{font-size:12px;color:var(--fg2);background:var(--track);border-radius:10px;padding:7px 10px;display:flex;gap:8px;align-items:center;min-width:0}
+.lum .here b{color:var(--fg);font-weight:600;flex:none}
+.lum .here span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.lum .here a{color:var(--accent);font-weight:600;text-decoration:none;flex:none}
+.lum .facts{display:flex;gap:8px}
+.lum .facts button{flex:1;border:0;border-radius:12px;padding:9px 8px;font-size:12.5px;font-weight:500;background:var(--track);display:flex;align-items:center;justify-content:center;gap:6px}
+.lum .facts button.pri{background:var(--fc);color:#fff}
+.lum .swap{display:grid;gap:7px}
+.lum .swap .lbl{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--fg3);display:flex;justify-content:space-between;gap:8px}
+.lum .swap .lbl span:last-child{text-transform:none;letter-spacing:0;font-weight:500;white-space:nowrap}
+.lum .opts{display:flex;gap:8px}
+.lum .opt{flex:1;min-width:0;border:0;background:var(--track);border-radius:14px;padding:8px 6px 7px;display:grid;justify-items:center;gap:5px;font-size:11.5px;font-weight:500;transition:background .2s,box-shadow .2s}
+.lum .opt>span:not(.th){max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lum .opt:hover{background:color-mix(in srgb,var(--fc) 9%,var(--track))}
+.lum .opt[aria-pressed="true"]{background:color-mix(in srgb,var(--fc) 15%,transparent);box-shadow:inset 0 0 0 1.5px var(--fc)}
+.lum .opt small{color:var(--fg2);font-size:10.5px;font-weight:400}
+.lum .opt .th.s{width:56px;height:38px}
+.lum .opt .th.e{width:26px;height:42px}
+
+/* setup: pair a file */
+.lum .L-setup{padding:16px 18px 18px;display:grid;gap:12px;align-content:start}
+.lum .L-setup .t{display:flex;align-items:center;gap:8px}
+.lum .L-setup h3{font-size:17px;font-weight:600}
+.lum .L-setup p{font-size:12.5px;color:var(--fg2);line-height:1.45}
+.lum .L-setup label{display:grid;gap:4px;font-size:11.5px;font-weight:600;color:var(--fg2)}
+.lum .L-setup input{font:inherit;font-size:13px;font-weight:400;color:var(--fg);background:var(--surface);border:0;box-shadow:inset 0 0 0 .5px var(--line);border-radius:10px;padding:8px 10px;width:100%}
+.lum .L-setup .go{border:0;border-radius:12px;padding:9px;font-size:13px;font-weight:600;background:var(--accent);color:#fff}
+.lum .L-setup .go[disabled]{opacity:.6}
+.lum .L-setup .alt{display:flex;gap:8px}
+.lum .L-setup .alt button{flex:1;border:0;background:var(--track);border-radius:12px;padding:9px;font-size:12.5px;font-weight:500}
+.lum .L-setup .err{color:color-mix(in srgb,var(--proof) 80%,var(--fg));font-size:12px}
+.lum .L-setup .or{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--fg3)}
+
+/* host: the Mac panel. No stage, no canvas: the Island is the window. */
+.lum.host-mac{background:transparent}
+.lum.host-mac .stage{background:transparent;box-shadow:none;border-radius:0;height:100vh;overflow:visible}
+.lum.host-mac .chrome,.lum.host-mac .frames,.lum.host-mac .away-note,.lum.host-mac .ctrl,.lum.host-mac .tip,.lum.host-mac .backchip{display:none}
+.lum.host-mac .island{top:0;max-width:none;background:var(--macGlass,rgba(255,255,255,.18));backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset 0 0 0 .5px var(--glassEdge),inset 0 1px 0 var(--glassEdge)}
+.lum.host-mac{--macGlass:rgba(255,255,255,.2)}
+@media (prefers-color-scheme:dark){.lum.host-mac{--macGlass:rgba(40,40,44,.25)}}
+.lum.host-mac .toast{left:50%;bottom:auto;top:calc(var(--ih,38px) + 18px);transform:translate(-50%,-8px)}
+.lum.host-mac .toast.on{transform:translate(-50%,0)}
+
+@media (max-width:460px){.lum:not(.host-mac) .island[data-s="peek"],.lum:not(.host-mac) .island[data-s="open"],.lum:not(.host-mac) .island[data-s="focus"],.lum:not(.host-mac) .island[data-s="setup"]{--w:calc(100% - 20px)}}
+@media (prefers-reduced-motion:reduce){.lum *,.lum *::after{animation:none!important;transition:none!important}}
+.lum .L-peek,.lum .L-focus,.lum .L-setup{grid-template-columns:minmax(0,1fr)}
+.lum .L-peek>*,.lum .L-focus>*,.lum .L-setup>*,.lum .fh>.grow{min-width:0}

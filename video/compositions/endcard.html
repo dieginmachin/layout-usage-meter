@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #1d1d1f; background: #f5f5f7; }
+
+  .lum *, .lum *::after { transition: none !important; animation: none !important; }
+  .lum { --sans: "Inter", -apple-system, sans-serif; --round: "Inter", -apple-system, sans-serif; }
+  .lum .num { font-feature-settings: "tnum" 1; }
+
+
+    #ec-mark { position: absolute; left: 320px; top: 380px; width: 240px; height: 240px; }
+    #ec-sq { position: absolute; inset: 0; border-radius: 56px; background: linear-gradient(180deg,#fcfcfd,#e1e3ea); box-shadow: 0 20px 40px -14px rgba(0,0,0,.3), inset 0 0 0 1px rgba(0,0,0,.06); }
+    #ec-mark svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+    #ec-word { position: absolute; left: 612px; top: 404px; font-size: 104px; font-weight: 700; letter-spacing: -0.04em; white-space: nowrap; line-height: 1.1; }
+    #ec-gh { position: absolute; left: 616px; top: 540px; display: flex; align-items: center; gap: 16px; font: 600 34px "Inter"; }
+    #ec-gh .pill { display: inline-flex; align-items: center; gap: 12px; height: 60px; padding: 0 24px; border-radius: 30px; background: #1d1d1f; color: #fff; }
+    #ec-gh .url { font: 500 30px "JetBrains Mono", monospace; color: #6e6e73; }
+    #ec-line { position: absolute; left: 0; right: 0; top: 820px; text-align: center; font-size: 56px; font-weight: 700; letter-spacing: -0.025em; }
+    #ec-line .amber { color: #ff9f0a; }
+
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
+
+    <div id="ec-mark"><div id="ec-sq"></div>
+      <svg width="240" height="240" viewBox="0 0 240 240">
+        <circle cx="120" cy="120" r="57.0" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="22"/>
+<circle class="arc" data-len="118.3" cx="120" cy="120" r="57.0" fill="none" stroke="#0a84ff" stroke-width="22" stroke-linecap="round" stroke-dasharray="118.3 2000" stroke-dashoffset="118.3" transform="rotate(0.0 120 120)"/><circle class="arc" data-len="60.9" cx="120" cy="120" r="57.0" fill="none" stroke="#5e5ce6" stroke-width="22" stroke-linecap="round" stroke-dasharray="60.9 2000" stroke-dashoffset="60.9" transform="rotate(136.8 120 120)"/><circle class="arc" data-len="32.3" cx="120" cy="120" r="57.0" fill="none" stroke="#ff9f0a" stroke-width="22" stroke-linecap="round" stroke-dasharray="32.3 2000" stroke-dashoffset="32.3" transform="rotate(216.0 120 120)"/>
+      </svg>
+    </div>
+    <div id="ec-word">Layout Usage Meter</div>
+    <div id="ec-gh" class="clip" data-start="2.0" data-duration="6.0"><span class="pill"><svg width="30" height="30" viewBox="0 0 16 16"><path fill="#fff" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Free on GitHub</span><span class="url">dieginmachin/layout-usage-meter</span></div>
+    <div id="ec-line" class="clip" data-start="3.4" data-duration="4.6"><span class="w ">Stop</span> <span class="w ">sending</span> <span class="w ">the</span> <span class="w ">same</span> <span class="w ">email</span> <span class="w amber">twice.</span></div>
+
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="endcard"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => [...root.querySelectorAll(s)];
+      const tl = gsap.timeline({ paused: true });
+      // Words: blur in, one after another, no slide.
+      const words = (sel, at, gap = 0.07) => $$(sel + ' .w').forEach((w, i) => tl.fromTo(w, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.15, ease: 'power2.out' }, at + i * gap));
+
+      tl.fromTo('#ec-sq', { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(1.6)' }, 0.1);
+      // Three arcs, drawn in turn: the credits ring.
+      $$('.arc').forEach((c, i) => tl.fromTo(c, { attr: { 'stroke-dashoffset': c.dataset.len } }, { attr: { 'stroke-dashoffset': 0 }, duration: 0.45, ease: 'power2.out' }, 0.45 + i * 0.22));
+      tl.fromTo('#ec-word', { clipPath: 'inset(0 100% 0 0)', x: -30 }, { clipPath: 'inset(0 0% 0 0)', x: 0, duration: 0.7, ease: 'power3.out' }, 0.75);
+      tl.fromTo('#ec-gh', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.25 }, 2.0);
+      words('#ec-line', 3.4, 0.09);
+
+      window.__timelines["endcard"] = tl;
+    })();
+  </script>
+</template>

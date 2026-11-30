@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #1d1d1f; background: #f5f5f7; }
+
+  .lum *, .lum *::after { transition: none !important; animation: none !important; }
+  .lum { --sans: "Inter", -apple-system, sans-serif; --round: "Inter", -apple-system, sans-serif; }
+  .lum .num { font-feature-settings: "tnum" 1; }
+
+
+    #nm-lock { position: absolute; inset: 0; }
+    #nm-icon { position: absolute; left: 830px; top: 410px; width: 260px; height: 260px; }
+    #nm-word, #nm-sub { left: 0; }
+    #nm-word { position: absolute; left: 0; top: 470px; font-size: 118px; font-weight: 700; letter-spacing: -0.04em; white-space: nowrap; line-height: 1.1; }
+    #nm-sub { position: absolute; left: 0; top: 612px; font-size: 40px; color: #6e6e73; font-weight: 500; letter-spacing: -0.01em; }
+
+  </style>
+  <div id="root" data-composition-id="name" data-width="1920" data-height="1080">
+
+    <div id="nm-lock">
+      <img id="nm-icon" src="assets/icon.png" alt="">
+      <div id="nm-word">Layout Usage Meter</div>
+      <div id="nm-sub" class="clip" data-start="2.35" data-duration="1.65"><span class="w">Open</span> <span class="w">source.</span> <span class="w">For</span> <span class="w">email</span> <span class="w">layouts.</span></div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="name"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => [...root.querySelectorAll(s)];
+      const tl = gsap.timeline({ paused: true });
+      // Words: blur in, one after another, no slide.
+      const words = (sel, at, gap = 0.07) => $$(sel + ' .w').forEach((w, i) => tl.fromTo(w, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.15, ease: 'power2.out' }, at + i * gap));
+
+      tl.fromTo('#nm-icon', { scale: 0.4, opacity: 0, rotation: -40 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.7, ease: 'back.out(1.6)' }, 0.35);
+      // Centre the lockup: icon (shrunk to 224) + 44 gap + wordmark.
+      const ww = $('#nm-word').offsetWidth, left = Math.round((1920 - (224 + 44 + ww)) / 2);
+      tl.set('#nm-word', { x: left + 268 }, 0); tl.set('#nm-sub', { x: left + 272 }, 0);
+      tl.to('#nm-icon', { x: left - 830 - 18, scale: 0.86, duration: 0.6, ease: 'power3.inOut' }, 1.05);
+      tl.fromTo('#nm-word', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.7, ease: 'power3.out' }, 1.3);
+      words('#nm-sub', 2.35, 0.08);
+      tl.to('#nm-lock', { scale: 1.25, opacity: 0, filter: 'blur(16px)', duration: 0.35, ease: 'power3.in', transformOrigin: '960px 540px' }, 3.62);
+
+      window.__timelines["name"] = tl;
+    })();
+  </script>
+</template>

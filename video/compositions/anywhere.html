@@ -1,0 +1,81 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #1d1d1f; background: #f5f5f7; }
+
+  .lum *, .lum *::after { transition: none !important; animation: none !important; }
+  .lum { --sans: "Inter", -apple-system, sans-serif; --round: "Inter", -apple-system, sans-serif; }
+  .lum .num { font-feature-settings: "tnum" 1; }
+
+
+    #dm-wall { position: absolute; inset: 0; background: linear-gradient(160deg,#c9d6e8 0%,#e8e2d6 55%,#d9c8bd 100%); }
+    #dm-bar { position: absolute; left: 0; top: 0; width: 1920px; height: 40px; display: flex; align-items: center; gap: 26px; padding: 0 26px;
+      font: 500 18px/40px "Inter", sans-serif; color: #1d1d1f; background: rgba(255,255,255,.55); }
+    #dm-bar b { font-weight: 700; } #dm-bar .sp { flex: 1; }
+    #dm-bar .ring { width: 20px; height: 20px; border-radius: 50%; border: 4px solid #1d1d1f; border-right-color: rgba(29,29,31,.3); border-bottom-color: rgba(29,29,31,.3); transform: rotate(30deg); }
+
+    #sv-desk { position: absolute; inset: 0; }
+    #sv-isl { position: absolute; left: 50%; top: 56px; margin-left: -129px; width: 258px; height: 55px; border-radius: 28px; overflow: hidden; z-index: 3;
+      background: rgba(255,255,255,.62); box-shadow: 0 28px 70px -14px rgba(0,0,0,.3), inset 0 0 0 .5px rgba(255,255,255,.8); }
+    #sv-isl .L-rest { font-size: 18.8px; gap: 13px; }
+    #sv-isl .L-rest svg { width: 32px; height: 32px; }
+    #sv-mac { position: absolute; left: 50%; top: 128px; transform: translateX(-50%); font: 600 30px "Inter"; color: #1d1d1f; white-space: nowrap; }
+    #sv-browser { position: absolute; left: 260px; top: 250px; width: 1400px; height: 875px; border-radius: 14px; overflow: hidden; background: #fff;
+      box-shadow: 0 40px 100px -30px rgba(0,0,0,.45), 0 0 0 .5px rgba(0,0,0,.12); }
+    #sv-browser .bb { height: 44px; background: #f2f2f4; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid #e2e2e6; }
+    #sv-browser .bb i { width: 13px; height: 13px; border-radius: 50%; }
+    #sv-browser .bb i:nth-child(1){background:#ff5f57}#sv-browser .bb i:nth-child(2){background:#febc2e}#sv-browser .bb i:nth-child(3){background:#28c840}
+    #sv-browser .bb span { margin: 0 auto; width: 560px; height: 28px; border-radius: 8px; background: #fff; font: 500 15px/28px "Inter"; color: #6e6e73; text-align: center; }
+    #sv-browser img { display: block; width: 1400px; }
+    #sv-flood { position: absolute; inset: 0; background: #f5f5f7; }
+    #sv-t { position: absolute; left: 0; right: 0; top: 440px; text-align: center; font-size: 130px; font-weight: 700; letter-spacing: -0.04em; }
+    #sv-code { position: absolute; left: 160px; top: 170px; width: 1600px; height: 760px; border-radius: 18px; background: #fff; overflow: hidden;
+      box-shadow: 0 30px 80px -30px rgba(0,0,0,.3), 0 0 0 .5px rgba(0,0,0,.1); }
+    #sv-code .hd { height: 70px; display: flex; align-items: center; gap: 16px; padding: 0 30px; border-bottom: 1px solid #ececee; font: 600 24px "Inter"; }
+    #sv-code .hd .mit { margin-left: auto; font: 700 18px/34px "Inter"; padding: 0 14px; border-radius: 17px; background: #30b158; color: #fff; }
+    #sv-code .hd .repo { font: 500 21px "JetBrains Mono", monospace; color: #6e6e73; }
+    #sv-code pre { margin: 0; padding: 24px 30px; font: 400 24px/38px "JetBrains Mono", monospace; color: #1d1d1f; }
+    #sv-code .ln { display: block; white-space: pre; }
+    #sv-code u { text-decoration: none; display: inline-block; width: 64px; color: #b0b0b6; }
+    #sv-code .k { font-style: normal; color: #ad1a72; } #sv-code .s { font-style: normal; color: #0f7b6c; } #sv-code .c { font-style: normal; color: #8e8e93; }
+    #sv-body { position: absolute; left: 0; right: 0; top: 70px; bottom: 0; overflow: hidden; }
+
+  </style>
+  <div id="root" data-composition-id="anywhere" data-width="1920" data-height="1080">
+
+    <div id="sv-desk">
+      <div id="dm-wall"></div>
+      <div id="dm-bar"><svg width="17" height="20" viewBox="0 0 17 20"><path fill="#1d1d1f" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C3.6 4.8 2 5.8 1.1 7.4c-1.8 3.1-.5 7.8 1.3 10.3.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.3ZM11.6 3c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4Z"/></svg><b>Figma</b><span>File</span><span>Edit</span><span>View</span><span>Object</span><span>Text</span><span class="sp"></span><i class="ring"></i><span>Mon 30 Nov 10:42</span></div>
+      <div class="lum" id="sv-isl"><div id="sv-pill-in" class="layer L-rest" style="position:absolute;inset:0;opacity:1" class="layer L-rest" aria-label="Layout usage"><svg width="22" height="22" viewBox="0 0 22 22" style="transform:rotate(-90deg);flex:none"><circle cx="11" cy="11" r="9" fill="none" style="stroke:var(--track)" stroke-width="4"></circle><circle cx="11" cy="11" r="9" fill="none" style="stroke:var(--hero);transition:stroke-dashoffset .7s var(--spring)" stroke-width="4" stroke-linecap="round" stroke-dasharray="56.548667764616276" stroke-dashoffset="39.58406743523139"></circle></svg><span class="num">9</span><span class="dim">fresh</span><span class="sepv"></span><span class="wdot"></span><span>3 over</span></div></div>
+      <div id="sv-mac" class="clip" data-start="0.6" data-duration="1.4"><span class="w">On</span> <span class="w">your</span> <span class="w">Mac</span></div>
+      <div id="sv-browser"><div class="bb"><i></i><i></i><i></i><span>dieginmachin.github.io/layout-usage-meter</span></div><img src="assets/shots/landing.png" alt=""></div>
+    </div>
+    <div id="sv-flood"></div>
+    <div id="sv-t" class="clip" data-start="3.1" data-duration="1.6"><span class="w">Nothing</span> <span class="w">is</span> <span class="w">uploaded</span></div>
+    <div id="sv-code"><div class="hd">island.js <span class="repo">dieginmachin/layout-usage-meter</span><span class="mit">MIT</span></div><div id="sv-body"><div id="sv-scroll"><pre><span class="ln"><u>78</u>&lt;input type="file" class="pick" accept=".html,.htm,text/html" multiple hidden&gt;`;</span><span class="ln"><u>79</u> </span><span class="ln"><u>80</u><i class="k">export</i> <i class="k">function</i> mountIsland(root, opts = {}) {</span><span class="ln"><u>81</u>  <i class="k">const</i> host = opts.host || <i class="s">'web'</i>;</span><span class="ln"><u>82</u>  <i class="k">const</i> native = (msg) =&gt; { try { window.webkit.messageHandlers.lum.postMessage(msg); <i class="k">return</i> true; } catch { <i class="k">return</i> false; } };</span><span class="ln"><u>83</u>  root.classList.add(<i class="s">'lum'</i>, `host-${host}`);</span><span class="ln"><u>84</u>  root.innerHTML = TEMPLATE;</span><span class="ln"><u>85</u>  <i class="k">const</i> q = (s) =&gt; root.querySelector(s);</span><span class="ln"><u>86</u>  <i class="k">const</i> stage = q(<i class="s">'.stage'</i>), island = q(<i class="s">'.island'</i>), framesEl = q(<i class="s">'.frames'</i>);</span><span class="ln"><u>87</u>  <i class="k">const</i> Lrest = q(<i class="s">'.L-rest'</i>), Lpeek = q(<i class="s">'.L-peek'</i>), Lopen = q(<i class="s">'.L-open'</i>), Lfocus = q(<i class="s">'.L-focus'</i>), Lsetup = q(<i class="s">'.L-setup'</i>);</span><span class="ln"><u>88</u>  <i class="k">const</i> toastEl = q(<i class="s">'.toast'</i>), chip = q(<i class="s">'.backchip'</i>);</span><span class="ln"><u>89</u>  <i class="k">if</i> (opts.controls === false) { q(<i class="s">'.ctrl'</i>).remove(); q(<i class="s">'.tip'</i>).remove(); }</span><span class="ln"><u>90</u> </span><span class="ln"><u>91</u>  <i class="k">const</i> cfg = { window: CREDIT_DEFAULTS.window, caps: { ...CREDIT_DEFAULTS.caps } };</span><span class="ln"><u>92</u>  <i class="k">let</i> raw = [];            <i class="c">// metered emails as read <i class="k">from</i> the source</i></span><span class="ln"><u>93</u>  <i class="k">let</i> over = {};           <i class="c">// swaps the person applied: id -&gt; { t, secs }</i></span><span class="ln"><u>94</u>  <i class="k">let</i> source = null;       <i class="c">// { kind: <i class="s">'sample'</i> | <i class="s">'html'</i> | <i class="s">'figma'</i>, label, key }</i></span><span class="ln"><u>95</u>  <i class="k">let</i> pending = [];        <i class="c">// sample sends not on the canvas yet ("Add an email")</i></span><span class="ln"><u>96</u>  <i class="k">let</i> ledger = { emails: [], templates: {} };</span><span class="ln"><u>97</u>  <i class="k">let</i> mode = <i class="s">'sections'</i>, focus = null, cam = 0, savedCam = null, savedScroll = 0;</span><span class="ln"><u>98</u>  <i class="k">let</i> changed = [], lastAdded = false, undoRec = null, busy = <i class="s">''</i>, returned = <i class="s">''</i>, offlineAt = 0, token = opts.token || <i class="s">''</i>, setupErr = <i class="s">''</i>;</span><span class="ln"><u>99</u>  <i class="k">let</i> toastT, hoverT, returnedT;</span><span class="ln"><u>100</u> </span><span class="ln"><u>101</u>  <i class="k">const</i> save = () =&gt; { <i class="k">if</i> (opts.restore === false) <i class="k">return</i>; try { localStorage.setItem(STORE, JSON.stringify({ raw, over, source, pending, mode })); } catch { /* private window: still works for this visit */ } };</span><span class="ln"><u>102</u>  <i class="k">const</i> stats = (m) =&gt; creditStats(ledger, m, cfg);</span><span class="ln"><u>103</u>  <i class="k">const</i> rebuild = () =&gt; { ledger = toLedger(raw.map((e) =&gt; (over[e.id] ? { ...e, ...over[e.id] } : e))); };</span><span class="ln"><u>104</u>  <i class="k">const</i> tplName = (id) =&gt; (ledger.templates[id] ? ledger.templates[id].name : id);</span><span class="ln"><u>105</u>  <i class="k">const</i> tplSecs = (id) =&gt; (ledger.templates[id] ? ledger.templates[id].secs : []);</span><span class="ln"><u>106</u>  <i class="k">function</i> tplSVG(id) {</span><span class="ln"><u>107</u>    <i class="k">let</i> y = 12, body = R(41, 0, 34, 6, K, 1, 3);</span><span class="ln"><u>108</u>    for (<i class="k">const</i> n of tplSecs(id)) { <i class="k">const</i> s = draw(n, secColor(n)); body += `&lt;g transform="translate(0 ${y})"&gt;${s.d}&lt;/g&gt;`; y += s.h + 8; }</span><span class="ln"><u>109</u>    <i class="k">return</i> `&lt;svg viewBox="0 0 116 ${y}" preserveAspectRatio="xMidYMid meet"&gt;${body}&lt;/svg&gt;`;</span><span class="ln"><u>110</u>  }</span><span class="ln"><u>111</u>  <i class="k">const</i> thumb = (m, n) =&gt; (m === <i class="s">'sections'</i> ? `&lt;span class="th s"&gt;${secSVG(n)}&lt;/span&gt;` : `&lt;span class="th e"&gt;${tplSVG(n)}&lt;/span&gt;`);</span><span class="ln"><u>112</u>  <i class="k">const</i> colorOf = (m, n) =&gt; (m === <i class="s">'sections'</i> ? secColor(n) : (tplSecs(n)[0] ? secColor(tplSecs(n)[0]) : G.Story));</span><span class="ln"><u>113</u>  <i class="k">const</i> label = (m, n) =&gt; (m !== <i class="s">'sections'</i> ? tplName(n) : typeLabel(n).toLowerCase().includes(familyOf(n).toLowerCase()) ? typeLabel(n) : `${familyOf(n)} · ${typeLabel(n)}`);</span><span class="ln"><u>114</u>  <i class="k">const</i> short = (m, n) =&gt; (m === <i class="s">'sections'</i> ? typeLabel(n) : tplName(n));</span><span class="ln"><u>115</u>  <i class="k">const</i> num = (i) =&gt; String(i + 1).padStart(2, <i class="s">'0'</i>);</span><span class="ln"><u>116</u>  <i class="k">const</i> brand = () =&gt; (source ? source.label : <i class="s">'No file'</i>);</span><span class="ln"><u>117</u>  <i class="k">const</i> edited = (e) =&gt; e.secs.join() !== tplSecs(e.t).join();</span><span class="ln"><u>118</u> </span><span class="ln"><u>119</u>  <i class="k">function</i> ring(size, stroke, s, grey) {</span><span class="ln"><u>120</u>    <i class="k">const</i> r = (size - stroke) / 2, c = 2 * Math.PI * r, p = s.total ? s.left / s.total : 0;</span><span class="ln"><u>121</u>    <i class="k">const</i> col = grey ? <i class="s">'var(--fg3)'</i> : p &gt; 0.66 ? <i class="s">'var(--ok)'</i> : <i class="s">'var(--hero)'</i>;</span><span class="ln"><u>122</u>    <i class="k">return</i> `&lt;svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="transform:rotate(-90deg);flex:none"&gt;&lt;circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" style="stroke:var(--track)" stroke-width="${stroke}"/&gt;&lt;circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" style="stroke:${col};transition:stroke-dashoffset .7s var(--spring)" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p)}"/&gt;&lt;/svg&gt;`;</span><span class="ln"><u>123</u>  }</span><span class="ln"><u>124</u>  <i class="k">const</i> segs = (o, cap, col) =&gt; `&lt;div class="tr"&gt;${Array.<i class="k">from</i>({ length: Math.max(cap, Math.min(o.u, cap + 4)) }, (_, i) =&gt; `&lt;b style="background:${i &lt; o.u ? (i &gt;= cap ? <i class="s">'var(--warn)'</i> : col) : <i class="s">'var(--track)'</i>}"&gt;&lt;/b&gt;`).join(<i class="s">''</i>)}&lt;/div&gt;`;</span><span class="ln"><u>125</u> </span></pre></div></div></div>
+
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="anywhere"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => [...root.querySelectorAll(s)];
+      const tl = gsap.timeline({ paused: true });
+      // Words: blur in, one after another, no slide.
+      const words = (sel, at, gap = 0.07) => $$(sel + ' .w').forEach((w, i) => tl.fromTo(w, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.15, ease: 'power2.out' }, at + i * gap));
+
+      tl.fromTo('#sv-desk', { opacity: 0, filter: 'blur(14px)', scale: 1.04 }, { opacity: 1, filter: 'blur(0px)', scale: 1, duration: 0.5, ease: 'expo.out', transformOrigin: '960px 540px' }, 0);
+      tl.fromTo('#sv-isl', { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.5, ease: 'back.out(1.8)' }, 0.25);
+      words('#sv-mac', 0.6, 0.08);
+      tl.fromTo('#sv-browser', { y: 900 }, { y: 0, duration: 0.7, ease: 'expo.out' }, 1.35);
+      tl.set('#sv-flood', { clipPath: 'circle(0px at 960px 540px)' }, 0);
+      tl.to('#sv-flood', { clipPath: 'circle(1200px at 960px 540px)', duration: 0.5, ease: 'power2.inOut' }, 2.65);
+      words('#sv-t', 3.1, 0.12);
+      tl.to('#sv-t', { opacity: 0, filter: 'blur(8px)', duration: 0.2, ease: 'power3.in' }, 4.45);
+      tl.fromTo('#sv-code', { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.6, ease: 'expo.out' }, 4.4);
+      tl.fromTo('#sv-scroll', { y: 0 }, { y: -900, duration: 2.6, ease: 'power1.inOut' }, 4.7);
+      tl.to('#sv-code', { opacity: 0, scale: 0.96, filter: 'blur(10px)', duration: 0.3, ease: 'power3.in', transformOrigin: '960px 540px' }, 7.05);
+
+      window.__timelines["anywhere"] = tl;
+    })();
+  </script>
+</template>

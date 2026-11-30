@@ -2,9 +2,9 @@
  ["01","Your library has eight layouts. Seven of your last ten sends used the same one."],
  ["02","Nobody decides to do that. It happens one deadline at a time. And your subscribers notice before you do."],
  ["03","This is Layout Usage Meter. An open-source meter for your email layouts."],
- ["04","Drop in your sent emails, as H T M L, or straight from Figma. It reads each one, top to bottom, and gives every layout a fingerprint."],
- ["05","Then it counts. Which layouts are overused. Which ones are resting. And how much variety your last ten sends really had."],
- ["06","And it points to the next one, from layouts you already own. No new design work. Just one that has had a rest."],
- ["07","It runs in your browser. Nothing is uploaded. No account. And every line is open source."],
+ ["04","It lives under your menu bar, and shows up when Figma does. Every layout gets a few credits for every ten sends."],
+ ["05","Open it, and you see what's overused, what's still fresh, and when each credit comes back."],
+ ["06","Tap a layout, and the canvas lights up every use. Step through them, preview a fresher pick, and swap it right there."],
+ ["07","It runs on your Mac, or in your browser. Nothing is uploaded. And every line is open source."],
  ["08","Layout Usage Meter. Free on GitHub. Stop sending the same email twice."]
 ]

@@ -7,3 +7,6 @@ video/.hyperframes
 *.log
 mac/.build
 mac/build
+video/.thumbnails
+video/.waveform-cache
+video/.media
