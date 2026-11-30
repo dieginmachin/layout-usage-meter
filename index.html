@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Layout Usage Meter: open-source meter for your email layouts</title>
+<meta name="description" content="See which email layouts you send too often, which ones are resting, and what to send next. Open source, runs in your browser, reads HTML exports and Figma files.">
+<meta property="og:title" content="Layout Usage Meter">
+<meta property="og:description" content="Open-source meter for your email layouts. See what is overused, what is resting, and what to send next.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dieginmachin.github.io/layout-usage-meter/media/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="site/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app/wire.css">
+<link rel="stylesheet" href="island/island.css">
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Layout Usage Meter, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Layout Usage Meter</a>
+    <nav aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#use-cases">Use cases</a>
+      <a href="#how">How it works</a>
+      <a href="#open-source">Open source</a>
+      <a href="#install">Install</a>
+    </nav>
+    <a class="gh" href="https://github.com/dieginmachin/layout-usage-meter" target="_blank" rel="noopener" aria-label="GitHub repository">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      <span id="stars" hidden></span>
+    </a>
+    <a class="btn primary" href="#install">Get the Mac app</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow"><span class="live"></span>Open source · MIT · runs in your browser</p>
+    <h1>Open-source meter for your <em>email layouts</em></h1>
+    <p class="lede">See which layouts you send too often, which ones are resting, and what to send next, right from your browser.</p>
+    <p class="sub">It reads your HTML exports or your Figma file. Nothing to install, nothing uploaded. Host it yourself for free.</p>
+    <div class="cta">
+      <a class="btn primary lg" href="#install"><svg width="15" height="15" viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C3.6 4.8 2 5.8 1.1 7.4c-1.8 3.1-.5 7.8 1.3 10.3.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.3ZM11.6 3c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4Z"/></svg>Get the Mac app</a>
+      <a class="btn lg" href="island/?demo">Try it in your browser</a>
+    </div>
+
+    <div class="mac" id="demo" aria-label="Live demo: the Island over a Figma file of 20 sample emails">
+      <div class="menubar" aria-hidden="true">
+        <svg width="13" height="15" viewBox="0 0 17 20"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C3.6 4.8 2 5.8 1.1 7.4c-1.8 3.1-.5 7.8 1.3 10.3.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.3ZM11.6 3c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4Z"/></svg>
+        <b>Figma</b><span>File</span><span>Edit</span><span>View</span><span>Object</span><span class="sp"></span>
+        <i class="ring"></i><span>Mon 30 Nov 10:42</span>
+      </div>
+      <div id="island" class="island-host"></div>
+    </div>
+    <p class="demo-note">This is the real Island, reading 20 sample emails in your browser. Hover the pill, open it, tap a layout. The brand in them is made up.</p>
+  </div>
+</section>
+
+<section class="band" id="report">
+  <div class="wrap">
+    <p class="sn">01</p>
+    <h2>And a report for the whole year.<span>The same meter as a page: variety across your last sends, every layout with its share, a calendar of what went out, and a CSV for the client.</span></h2>
+    <div class="window" id="rdemo" aria-label="The report view reading 28 sample emails">
+      <div class="win-bar"><i></i><i></i><i></i><span>Layout Usage Meter · Report</span><a href="app/?demo">Open the report ↗</a></div>
+      <div class="win-body">
+        <aside class="win-side" aria-hidden="true">
+          <b>Meter</b><span>Calendar</span><span>Modules</span>
+          <small>Sources</small><span class="srcdot">Sample library <em id="dCount">28</em></span>
+          <small>How to judge</small><span>Recent sends <em>10</em></span><span>Overused at <em>30%</em></span>
+        </aside>
+        <div class="win-main">
+          <div class="d-tiles">
+            <div class="d-tile wide"><span>Variety, last 10 sends</span><b><span id="dVar">0</span><small>%</small></b><div class="gauge"><i id="dGauge"></i></div></div>
+            <div class="d-tile"><span>Sends metered</span><b id="dSends">0</b></div>
+            <div class="d-tile"><span>Layouts you own</span><b id="dLayouts">0</b></div>
+            <div class="d-tile bad"><span>Overused</span><b id="dOver">0</b></div>
+          </div>
+          <div class="d-rows" id="dRows"><p class="d-wait">Reading 28 sample emails…</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="video">
+  <div class="wrap narrow">
+    <p class="sn">02</p>
+    <h2>Meet Layout Usage Meter.<span>One minute on why layouts need a meter, and how the Island keeps them fresh.</span></h2>
+    <div class="video">
+      <video controls preload="metadata" playsinline poster="media/poster.jpg">
+        <source src="media/launch.mp4" type="video/mp4">
+        <track kind="captions" src="media/launch.vtt" srclang="en" label="English">
+        Your browser cannot play this video. <a href="media/launch.mp4">Download it</a>.
+      </video>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <p class="sn">03</p>
+    <h2>Meter, compare, and plan in one place.<span>From reading a send to choosing the next one, the meter handles the whole loop.</span></h2>
+    <div class="feats">
+      <article class="feat">
+        <div class="shot" id="fFinger" aria-hidden="true"></div>
+        <h3>A fingerprint for every layout</h3>
+        <p>Each email is split into its modules, top to bottom: header, hero, product grid, reviews, footer. That order is the layout. Two emails with the same order share one fingerprint, whatever the copy or photos say.</p>
+      </article>
+      <article class="feat">
+        <div class="shot" id="fOver" aria-hidden="true"></div>
+        <h3>Overused and resting, at a glance</h3>
+        <p>Set how many recent sends to judge and where your line is. A layout over the line is marked overused. One you have not sent in a while is marked resting, ready to come back.</p>
+      </article>
+      <article class="feat">
+        <div class="shot" id="fCal" aria-hidden="true"></div>
+        <h3>A calendar of what you actually sent</h3>
+        <p>Every send sits on its date, coloured by layout. Four red blocks in a row is the thing your subscribers noticed before you did.</p>
+      </article>
+      <article class="feat">
+        <div class="shot" id="fNext" aria-hidden="true"></div>
+        <h3>The next send, picked from what you own</h3>
+        <p>The meter does not invent layouts. It points at ones you already designed and approved that have rested the longest, so the next email looks fresh without new design work.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="use-cases">
+  <div class="wrap">
+    <p class="sn">04</p>
+    <h2>Built for how email teams actually work.<span>From one designer with one brand to an agency with forty, here is who it is for.</span></h2>
+    <div class="cases">
+      <div class="pills" role="tablist" aria-label="Use cases"></div>
+      <div class="case" role="tabpanel" aria-live="polite">
+        <span class="count mono"><b id="cN">01</b> / <span id="cT">06</span></span>
+        <h3 id="cH"></h3>
+        <p id="cP"></p>
+        <div class="case-nav"><button class="btn" id="cPrev" aria-label="Previous use case">‹</button><button class="btn" id="cNext" aria-label="Next use case">›</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="privacy">
+  <div class="wrap">
+    <p class="sn">05</p>
+    <h2>Your emails stay yours.<span>The meter is a web page. There is no account and no server behind it.</span></h2>
+    <div class="two">
+      <div>
+        <h3 class="group">Your files</h3>
+        <ul class="checks">
+          <li><h4>Read on your device</h4><p>HTML files are opened by your browser and read in the tab. They are not sent anywhere.</p></li>
+          <li><h4>Only the outline is kept</h4><p>The tab remembers each email's name, date and module list, so your meter is there next time. The email itself is not stored.</p></li>
+          <li><h4>No tracking</h4><p>The app has no analytics, no cookies and no sign-up.</p></li>
+          <li><h4>Clear it whenever you want</h4><p>Export → Clear everything removes it from the browser. There is nowhere else it could be.</p></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="group">Figma and tokens</h3>
+        <ul class="checks">
+          <li><h4>Asked straight from your browser</h4><p>The request goes from your tab to api.figma.com. No middle server sees the file.</p></li>
+          <li><h4>Your token is not saved</h4><p>It is used for that one request and dropped. You paste it again next time.</p></li>
+          <li><h4>Read only</h4><p>The meter only reads frames and layer names. It cannot change your file.</p></li>
+          <li><h4>Open source and auditable</h4><p>Every line is public. The reader and the meter are about 600 lines with zero dependencies.</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <p class="sn">06</p>
+    <h2>Read in the browser, not on a server.<span>Four steps, all of them on your machine.</span></h2>
+    <div class="flow" role="list">
+      <div class="node" role="listitem"><span class="mono">01</span><h4>Your sends</h4><p>HTML exports from your ESP, or the Figma file your emails live in.</p><p class="tag mono">.html · figma.com</p></div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="node" role="listitem"><span class="mono">02</span><h4>Reader</h4><p>Walks the nested tables or the frame's layers and names each module.</p><p class="tag mono">header › hero › grid ×3</p></div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="node" role="listitem"><span class="mono">03</span><h4>Fingerprint</h4><p>The module order becomes a short, stable id for the layout.</p><p class="tag mono">L-ADE1</p></div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="node out" role="listitem"><span class="mono">04</span><h4>Meter</h4><p>Counts each layout across your recent sends and tells you where you stand.</p><p class="tag mono">overused · resting · next</p></div>
+    </div>
+    <p class="flow-note">The reader looks at structure, not content. It knows a send had a hero and a three-column grid. It does not care what the headline said.</p>
+  </div>
+</section>
+
+<section class="band" id="open-source">
+  <div class="wrap">
+    <p class="sn">07</p>
+    <h2>Free, and yours to run.<span>Use it here, host it yourself, or put it in your pipeline. There is no paid plan.</span></h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Mac app</h3><p class="price">Free</p>
+        <p>The Island under your menu bar, synced to your Figma file.</p>
+        <ul><li>Shows up when Figma does</li><li>⌘⇧L from any app</li><li>Token kept in your Keychain</li><li>Or use it in the browser, no install</li></ul>
+        <a class="btn primary" href="#install">Install</a>
+      </div>
+      <div class="plan pop">
+        <span class="badge">Self-host</span>
+        <h3>Run it yourself</h3><p class="price">Free</p>
+        <p>Static files and no build step. Any web host will do.</p>
+        <div class="code"><button class="copy" data-copy="git clone https://github.com/dieginmachin/layout-usage-meter.git&#10;cd layout-usage-meter&#10;npm start">Copy</button><pre><code>git clone https://github.com/dieginmachin/layout-usage-meter.git
+cd layout-usage-meter
+npm start</code></pre></div>
+        <ul><li>Zero dependencies</li><li>Works offline once loaded</li><li>MIT License: change anything</li></ul>
+        <a class="btn" href="https://github.com/dieginmachin/layout-usage-meter" target="_blank" rel="noopener">Get the code</a>
+      </div>
+      <div class="plan">
+        <h3>Command line and CI</h3><p class="price">Free</p>
+        <p>The same meter as a command. Fail a build when a layout crosses your line.</p>
+        <div class="code"><button class="copy" data-copy="npx github:dieginmachin/layout-usage-meter ./emails --fail-on-overuse">Copy</button><pre><code>npx github:dieginmachin/layout-usage-meter \
+  ./emails --fail-on-overuse</code></pre></div>
+        <ul><li>Node 18 or newer</li><li>JSON and CSV reports</li><li>Exit code 1 on overuse</li></ul>
+        <a class="btn" href="https://github.com/dieginmachin/layout-usage-meter#command-line" target="_blank" rel="noopener">Read the docs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="wrap">
+    <p class="sn">08</p>
+    <h2>Put the Island on your Mac.<span>It lives under the menu bar, shows up when Figma does, and leaves when you do. Free, open source, about a minute to install.</span></h2>
+    <div class="inst">
+      <div class="dmg" aria-hidden="true">
+        <div class="dmg-bar"><i></i><i></i><i></i><span>Layout Usage Meter</span></div>
+        <div class="dmg-body">
+          <div class="dmg-item app"><img src="site/app-icon.png" alt="" width="104" height="104"><span>Layout Usage Meter</span></div>
+          <svg class="dmg-arrow" width="120" height="24" viewBox="0 0 120 24"><path d="M4 12h104" stroke="currentColor" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/><path d="M102 5l9 7-9 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="dmg-item"><span class="folder"><svg width="104" height="88" viewBox="0 0 104 88"><path d="M6 14a8 8 0 0 1 8-8h24l8 8h44a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8Z" fill="#5fb4f9"/><path d="M6 26a8 8 0 0 1 8-8h76a8 8 0 0 1 8 8v48a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8Z" fill="#7cc5fb"/><path d="M40 46l12-10 12 10M52 36v24" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/></svg></span><span>Applications</span></div>
+          <img class="dmg-ghost" src="site/app-icon.png" alt="" width="104" height="104">
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step-i"><span class="mono">1</span><div><h4>Paste this in Terminal</h4>
+          <div class="code"><button class="copy" data-copy="curl -fsSL https://raw.githubusercontent.com/dieginmachin/layout-usage-meter/main/mac/install.sh | sh">Copy</button><pre><code>curl -fsSL https://raw.githubusercontent.com/dieginmachin/layout-usage-meter/main/mac/install.sh | sh</code></pre></div>
+          <p>It downloads the source, builds the app on your Mac and puts it in Applications. Building it yourself means macOS opens it without a warning. If Swift is missing it installs Apple's Command Line Tools first.</p></div></div>
+        <div class="step-i"><span class="mono">2</span><div><h4>Find the pill under your menu bar</h4><p>Tap it, or press <kbd>⌘</kbd><kbd>⇧</kbd><kbd>L</kbd> from any app. It asks for a Figma file link and a personal access token (scope: File content, read). The token goes in your Keychain.</p></div></div>
+        <div class="step-i"><span class="mono">3</span><div><h4>Open Figma</h4><p>The Island counts your email frames and stays in sync. Tap a layout to walk every use: the Island opens each frame in Figma for you.</p></div></div>
+        <p class="alt-dl">Prefer a download? <a href="https://github.com/dieginmachin/layout-usage-meter/releases/latest">Get the .zip from Releases</a>. It is not notarized, so the first time, right-click the app and choose Open. macOS 13 or newer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap narrow">
+    <p class="sn">09</p>
+    <h2>Everything you need to know before you meter.</h2>
+    <div class="faq">
+      <details><summary>Is it free?</summary><p>Yes. The whole thing is open source under the MIT License. There is no paid plan and no account. You can use the hosted page or run your own copy.</p></details>
+      <details><summary>What counts as a layout?</summary><p>The order of modules in an email, top to bottom. Header, hero, three-column product grid, button, footer is one layout. Swap the grid for a review block and it is another. Copy, colours and photos do not change it.</p></details>
+      <details><summary>Which emails can it read?</summary><p>Any HTML email: exports from Klaviyo, Mailchimp or any other platform, MJML output, hand-coded tables. And Figma files, where each email is a frame and each top-level layer is a module. Naming those layers Header, Hero, Product grid, Reviews and Footer gives the most exact read; unnamed layers are measured instead.</p></details>
+      <details><summary>How does it know when an email was sent?</summary><p>From a date in the file or frame name, like 2026-11-24-black-friday.html. Without one it falls back to the file's modified date, or to the order you added them.</p></details>
+      <details><summary>How does it decide a layout is overused?</summary><p>You set two numbers: how many recent sends to judge (10 by default) and your line (30% by default). A layout used in at least that share of your recent sends, and at least twice, is overused. A layout you own that does not appear in the recent sends at all is resting.</p></details>
+      <details><summary>Does it get layouts wrong?</summary><p>Sometimes. Reading modules from raw HTML is a set of rules, not magic, and unusual code can fool it: a block may read as Feature when you would call it Hero. The read is consistent, though, so the same layout always gets the same fingerprint, which is what the meter needs. If you find an email it misreads, open an issue with the HTML.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="logo" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Layout Usage Meter</a>
+      <p>Open-source meter for email layouts. Reads HTML and Figma, runs in your browser.</p>
+    </div>
+    <div><h5>Product</h5><a href="#features">Features</a><a href="#use-cases">Use cases</a><a href="#how">How it works</a><a href="island/?demo">Try the Island</a><a href="app/?demo">Open the report</a><a href="#install">Get the Mac app</a></div>
+    <div><h5>Open source</h5><a href="https://github.com/dieginmachin/layout-usage-meter" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/dieginmachin/layout-usage-meter/issues" target="_blank" rel="noopener">Report a misread email</a><a href="https://github.com/dieginmachin/layout-usage-meter/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></div>
+  </div>
+  <div class="wrap legal"><span>© 2026 Layout Usage Meter. Open source under the MIT License.</span><span>Built for people who would rather not send the same email twice.</span></div>
+</footer>
+
+<script type="module" src="site/site.js"></script>
+</body>
+</html>

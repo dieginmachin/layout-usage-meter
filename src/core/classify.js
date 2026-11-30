@@ -22,6 +22,8 @@ export const MODULE_TYPES = {
   header: { label: 'Header', color: '#787774' },
   nav: { label: 'Nav', color: '#9b9a97' },
   hero: { label: 'Hero', color: '#2383e2' },
+  'hero-split': { label: 'Split hero', color: '#2383e2' },
+  'hero-text': { label: 'Text hero', color: '#2383e2' },
   feature: { label: 'Feature', color: '#0f7b6c' },
   image: { label: 'Image', color: '#6940a5' },
   heading: { label: 'Heading', color: '#37352f' },
@@ -110,11 +112,15 @@ export function classify(f, ctx = {}) {
 
   if (images >= 1) {
     if (textLen < 30 && !f.buttons) return 'image';
-    if (!ctx.seenHero && (f.heading || f.buttons) && f.bigImage !== false && textLen < 420) return 'hero';
+    if (!ctx.seenHero && (f.heading || f.buttons) && textLen < 420) {
+      if (images === 1 && (f.textCols || 0) >= 2) return 'hero-split';
+      if (f.bigImage !== false) return 'hero';
+    }
     return 'feature';
   }
 
   if (OFFER.test(text) && textLen < 220) return 'offer';
+  if (!ctx.seenHero && ctx.index !== undefined && ctx.index <= 2 && f.heading && f.buttons && textLen < 260) return 'hero-text';
   if (f.buttons && textLen < 200) return f.heading && textLen > 60 ? 'offer' : 'cta';
   if (f.heading && textLen < 90) return 'heading';
   return 'text';

@@ -3,6 +3,7 @@ export { readEmail, splitRows, measure } from './email.js';
 export { classify, tidy, MODULE_TYPES, typeLabel, typeColor, baseType } from './classify.js';
 export { readFigmaFile, fetchFigmaFile, parseFigmaUrl } from './figma.js';
 export { meter, fingerprint, layoutName, dateFromName, toCSV, DEFAULTS } from './meter.js';
+export { CREDIT_DEFAULTS, FAMILIES, familyOf, isSection, toLedger, creditStats, creditNote, instances, suggestions, applySwap, undoSwap } from './credits.js';
 
 import { readEmail } from './email.js';
 import { dateFromName } from './meter.js';

@@ -165,7 +165,7 @@ export function readEmail(html) {
     const f = measure(row, width);
     const type = classify(f, { index, total: rows.length, seenHero });
     if (!type) continue;
-    if (type === 'hero') seenHero = true;
+    if (type.startsWith('hero')) seenHero = true;
     raw.push(type);
     index++;
   }

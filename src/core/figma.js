@@ -89,7 +89,7 @@ function modulesOf(frame) {
     const f = measureLayer(layer, fb.width);
     const type = classify(f, { index, total: layers.length, seenHero });
     if (!type) continue;
-    if (type === 'hero') seenHero = true;
+    if (type.startsWith('hero')) seenHero = true;
     raw.push(type);
     index++;
   }

@@ -12,6 +12,8 @@ function block(type) {
   if (b === 'header') inner = '<i class="w-logo"></i>';
   else if (b === 'nav') inner = cells(4, 'w-dash');
   else if (b === 'hero') inner = '<i class="w-pic"></i><i class="w-h"></i><i class="w-l s"></i><i class="w-btn"></i>';
+  else if (b === 'hero-split') inner = '<i class="w-pic"></i><span><i class="w-h"></i><i class="w-l"></i><i class="w-btn"></i></span>';
+  else if (b === 'hero-text') inner = '<i class="w-h"></i><i class="w-l s"></i><i class="w-btn"></i>';
   else if (b === 'feature') inner = '<i class="w-pic"></i><span><i class="w-h"></i><i class="w-l"></i><i class="w-l s"></i></span>';
   else if (b === 'image') inner = '<i class="w-pic"></i>';
   else if (b === 'heading') inner = '<i class="w-h"></i>';

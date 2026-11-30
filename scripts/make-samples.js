@@ -23,6 +23,7 @@ const button = (label, href = 'https://example.com/shop') =>
 const M = {
   header: () => row(`<a href="https://example.com">${img(140, 36, INK, 'Northfield Coffee')}</a>`, CREAM, '20px 40px'),
   hero: (c) => `<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;background:#fff"><tr><td>${img(600, 340, c.color || MOSS, c.h)}</td></tr><tr><td style="padding:28px 40px 32px;font-family:Georgia,serif;color:${INK};text-align:center"><h1 style="margin:0 0 10px;font-size:32px;line-height:1.15">${c.h}</h1><p style="margin:0 0 22px;font-size:16px;line-height:1.5">${c.sub}</p>${button(c.cta || 'Shop the roast')}</td></tr></table>`,
+  heroSplit: (c) => `<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;background:#fff"><tr><td width="290" valign="middle">${img(290, 320, c.color || MOSS, c.h)}</td><td width="310" valign="middle" style="padding:24px 28px;font-family:Georgia,serif;color:${INK}"><h1 style="margin:0 0 10px;font-size:28px;line-height:1.15">${c.h}</h1><p style="margin:0 0 18px;font-size:15px;line-height:1.5">${c.sub}</p>${button(c.cta || 'Read more').replace(' align="center"', '')}</td></tr></table>`,
   text: (c) => row(c.paras.map((p) => `<p style="margin:0 0 16px;font-size:16px;line-height:1.6">${p}</p>`).join(''), '#ffffff', '8px 40px 16px'),
   cta: (c) => row(button(c.cta || 'Order by Friday'), '#ffffff', '8px 40px 36px'),
   grid: (c, n) => `<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;background:#fff"><tr>${c.products.slice(0, n).map((p) =>
@@ -47,13 +48,13 @@ const QUOTES = [['Best decaf I have had at home.', 'Marta R.'], ['My whole offic
 
 const LAYOUTS = {
   A: ['header', 'hero', 'grid-3', 'cta', 'footer'],
-  B: ['header', 'hero', 'text', 'cta', 'footer'],
+  B: ['header', 'hero-split', 'text', 'cta', 'footer'],
   C: ['header', 'text', 'cta', 'footer'],
   D: ['header', 'hero', 'feature', 'feature', 'reviews', 'footer'],
   E: ['header', 'offer', 'hero', 'grid-2', 'footer'],
   F: ['header', 'hero', 'columns-3', 'reviews', 'cta', 'footer'],
   G: ['header', 'image', 'text', 'grid-2', 'social', 'footer'],
-  H: ['header', 'hero', 'reviews', 'grid-3', 'footer'],
+  H: ['header', 'hero-split', 'reviews', 'grid-3', 'footer'],
 };
 
 // date, layout, subject, headline, subhead
@@ -99,6 +100,7 @@ SENDS.forEach(([date, key, subject, h, sub], i) => {
   const body = LAYOUTS[key].map((type) => {
     if (type === 'header') return M.header();
     if (type === 'hero') return M.hero({ h, sub, color: i % 2 ? MOSS : CLAY });
+    if (type === 'hero-split') return M.heroSplit({ h, sub, color: i % 2 ? CLAY : MOSS });
     if (type === 'grid-3') return M.grid({ products }, 3);
     if (type === 'grid-2') return M.grid({ products }, 2);
     if (type === 'columns-3') return M.columns({ steps: STEPS });

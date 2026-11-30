@@ -24,3 +24,6 @@
 .w-offer{background:var(--w-c);padding:.3em}.w-offer .w-l{background:#fff;opacity:.9;width:60%}
 .w-reviews{background:var(--w-soft)}
 .w-footer{background:var(--w-soft);padding:.35em .3em}
+.w-hero-split{flex-direction:row;gap:.3em}.w-hero-split .w-pic{width:46%;height:2.2em;background:color-mix(in srgb,var(--w-c) 26%,var(--w-soft))}
+.w-hero-split span{flex:1;display:flex;flex-direction:column;gap:.22em}.w-hero-split .w-btn{width:70%}
+.w-hero-text{padding:.5em .3em}

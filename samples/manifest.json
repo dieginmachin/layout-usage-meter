@@ -16,7 +16,7 @@
       "file": "2026-06-09-what-2-000-mornings-taste-like.html",
       "expected": [
         "header",
-        "hero",
+        "hero-split",
         "reviews",
         "grid-3",
         "footer"
@@ -68,7 +68,7 @@
       "file": "2026-07-14-why-we-roast-on-mondays.html",
       "expected": [
         "header",
-        "hero",
+        "hero-split",
         "text",
         "cta",
         "footer"
@@ -88,7 +88,7 @@
       "file": "2026-07-28-the-reviews-are-in.html",
       "expected": [
         "header",
-        "hero",
+        "hero-split",
         "reviews",
         "grid-3",
         "footer"
@@ -140,7 +140,7 @@
       "file": "2026-09-01-september-at-the-roastery.html",
       "expected": [
         "header",
-        "hero",
+        "hero-split",
         "text",
         "cta",
         "footer"
@@ -182,7 +182,7 @@
       "file": "2026-09-29-a-slower-october.html",
       "expected": [
         "header",
-        "hero",
+        "hero-split",
         "text",
         "cta",
         "footer"
@@ -232,7 +232,7 @@
       "file": "2026-11-03-how-to-store-your-beans.html",
       "expected": [
         "header",
-        "hero",
+        "hero-split",
         "text",
         "cta",
         "footer"
