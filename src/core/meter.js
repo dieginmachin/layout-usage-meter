@@ -25,6 +25,11 @@ export function dateFromName(name) {
     const d = /(?<!\d)(0[1-9]|[12]\d|3[01])[-_. ](0[1-9]|1[0-2])[-_. ](20\d{2})(?!\d)/.exec(s);
     if (d) m = [d[0], d[3], d[2], d[1]];
   }
+  if (!m) {
+    // Six-digit YYMMDD at the start of a name, as many teams name sends: "260106 Jingle Bell Java".
+    const y = /^\s*(\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])(?!\d)/.exec(s) || /\)\s*(\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])(?!\d)/.exec(s);
+    if (y && Number(y[1]) >= 15 && Number(y[1]) <= 40) m = [y[0], '20' + y[1], y[2], y[3]];
+  }
   if (!m) return null;
   const iso = `${m[1]}-${m[2]}-${m[3]}`;
   const t = new Date(iso + 'T00:00:00Z');

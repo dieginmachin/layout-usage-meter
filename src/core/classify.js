@@ -64,13 +64,16 @@ const NAME_RULES = [
   [/\b(cta|button)\b/, 'cta'],
   [/\b(columns?|cols?|split|2-?up|3-?up)\b/, 'columns'],
   [/\b(feature|benefit|story|image ?(\+|and|&) ?text|text ?(\+|and|&) ?image)\b/, 'feature'],
+  [/\b(gallery)\b/, 'columns'],
   [/\b(image|banner|photo|gif)\b/, 'image'],
   [/\b(headline|heading|title)\b/, 'heading'],
   [/\b(text|copy|body|paragraph|letter|note)\b/, 'text'],
 ];
 
 function fromName(name, f) {
-  const n = String(name || '').toLowerCase().replace(/[_/·|]+/g, ' ');
+  // Builder suffixes like Emailify's "(Row For Content Columns)" describe the
+  // container, not the module, so anything in brackets is ignored.
+  const n = String(name || '').toLowerCase().replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/[_/·|]+/g, ' ');
   if (!n) return undefined;
   for (const [re, type] of NAME_RULES) {
     if (re.test(n)) {
@@ -135,6 +138,10 @@ export function tidy(types) {
     if (!t) continue;
     const prev = out[out.length - 1];
     if (prev === t && (t === 'text' || t === 'heading' || t === 'footer' || t === 'social' || t === 'image' || t === 'header')) continue;
+    // Rows of a product grid stacked one under another are one grid.
+    if (prev === t && /^(grid|columns)-\d+$/.test(t)) continue;
+    // Legal copy under the footer is part of the footer.
+    if (prev === 'footer' && (t === 'text' || t === 'social')) continue;
     if (prev === 'heading' && t === 'text') {
       out.pop();
       if (out[out.length - 1] !== 'text') out.push('text');

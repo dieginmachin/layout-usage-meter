@@ -145,3 +145,37 @@ test('cli: prints the meter, writes JSON, fails CI on overuse', () => {
   assert.equal(spawnSync('node', [bin, join(root, 'samples'), '--threshold', '90', '--fail-on-overuse']).status, 0);
   assert.equal(spawnSync('node', [bin, '/nope/nothing']).status, 2);
 });
+
+test('figma: Emailify-style layer names and YYMMDD send dates', () => {
+  const box = (x, y, w, h) => ({ x, y, width: w, height: h });
+  const row = (id, name, y, h, extra = {}) => ({ id, name, type: 'FRAME', absoluteBoundingBox: box(0, y, 600, h), children: [], ...extra });
+  const img = (id, x, y, w, h) => ({ id, name: '📷 Image', type: 'FRAME', fills: [{ type: 'IMAGE' }], absoluteBoundingBox: box(x, y, w, h) });
+  const email = (id, name, x) => ({
+    id, name, type: 'FRAME', absoluteBoundingBox: box(x, 0, 600, 2000), children: [
+      row(id + 'a', '🚣 Logo Center (Row For Content Columns)', 0, 160),
+      row(id + 'b', '🚣 Full Image (Row For Content Columns)', 160, 400, { children: [img(id + 'b1', x, 160, 600, 400)] }),
+      row(id + 'c', '🚣 Heading (Row For Content Columns)', 560, 80),
+      row(id + 'd', '🚣 Paragraph (Row For Content Columns)', 640, 300),
+      row(id + 'e', '🚣 Single Button (Row For Content Columns)', 940, 120),
+      row(id + 'f', '3. Product / 2-column', 1060, 320, { children: [
+        { id: id + 'f1', name: 'Column', type: 'FRAME', absoluteBoundingBox: box(x + 25, 1060, 270, 320), children: [img(id + 'f1i', x + 25, 1060, 270, 280)] },
+        { id: id + 'f2', name: 'Column', type: 'FRAME', absoluteBoundingBox: box(x + 305, 1060, 270, 320), children: [img(id + 'f2i', x + 305, 1060, 270, 280)] },
+      ] }),
+      row(id + 'g', '3. Product / 2-column', 1380, 320, { children: [
+        { id: id + 'g1', name: 'Column', type: 'FRAME', absoluteBoundingBox: box(x + 25, 1380, 270, 320), children: [img(id + 'g1i', x + 25, 1380, 270, 280)] },
+        { id: id + 'g2', name: 'Column', type: 'FRAME', absoluteBoundingBox: box(x + 305, 1380, 270, 320), children: [img(id + 'g2i', x + 305, 1380, 270, 280)] },
+      ] }),
+      row(id + 'h', '🚣 Footer new 1-4', 1700, 200),
+      row(id + 'i', '🚣 Paragraph (Row For Content Columns) · legal', 1900, 100),
+    ],
+  });
+  const file = { document: { type: 'DOCUMENT', children: [{ id: '0:1', type: 'CANVAS', name: 'Brand', children: [
+    { id: '1:0', type: 'SECTION', name: 'Jan', absoluteBoundingBox: box(0, 0, 3000, 3000), children: [email('1:1', '260113 (BR) New roast', 0), email('1:2', '(XX) 260120 | Brand - Restock', 700)] },
+  ] }] } };
+  const emails = readFigmaFile(file, { fileKey: 'K' });
+  assert.equal(emails.length, 2);
+  assert.deepEqual(emails[0].modules, ['header', 'hero', 'text', 'cta', 'grid-2', 'footer']);
+  assert.equal(emails[0].date, '2026-01-13');
+  assert.equal(emails[1].date, '2026-01-20');
+  assert.equal(dateFromName('123456 not a date'), null);
+});

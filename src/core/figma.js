@@ -93,6 +93,10 @@ function modulesOf(frame) {
     raw.push(type);
     index++;
   }
+  // Named layers skip the measuring, so infer the hero from the order: a
+  // first big image followed by a heading, copy or button is the hero.
+  const first = raw.findIndex((t) => !['header', 'nav', 'offer'].includes(t));
+  if (first >= 0 && raw[first] === 'image' && ['heading', 'text', 'cta'].includes(raw[first + 1]) && !raw.some((t) => t.startsWith('hero'))) raw[first] = 'hero';
   return tidy(raw);
 }
 
