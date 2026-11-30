@@ -44,7 +44,15 @@ test('credits: focus finds every use, suggests fresher picks, swap and undo', ()
   assert.equal(creditStats(L, 'sections').out.hero.u, before - 1);
   undoSwap(L, rec);
   assert.equal(creditStats(L, 'sections').out.hero.u, before);
+  // Every other template is already at its cap, so there is nothing fresher to offer.
   const ef = { m: 'emails', n: L.emails[0].t };
-  const er = applySwap(L, ef, instances(L, ef)[0], suggestions(L, ef)[0]);
-  assert.notEqual(L.emails[er.i].t, ef.n);
+  assert.deepEqual(suggestions(L, ef), []);
+  // With a fresh template in the book, it is offered and the swap rewrites the email.
+  const L2 = toLedger([...emails, { id: 'x', name: 'gift', date: '2026-01-01', modules: ['header', 'image', 'columns-3', 'footer'] }]);
+  const ef2 = { m: 'emails', n: L2.emails[0].t };
+  const pick = suggestions(L2, ef2)[0];
+  assert.ok(pick);
+  const er = applySwap(L2, ef2, instances(L2, ef2)[0], pick);
+  assert.equal(L2.emails[er.i].t, pick);
+  assert.deepEqual(L2.emails[er.i].secs, L2.templates[pick].secs);
 });
