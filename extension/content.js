@@ -1,74 +1,73 @@
 // Layout Usage Meter for the browser.
-// Runs only on Figma file pages (see manifest.json). It puts the Island at
-// the top of the canvas, reads the open file through Figma's API with your
-// token, and moves Figma to each email as you step through them.
+// Runs only on Figma file pages (see manifest.json). It places the Island at
+// the top of the canvas in its own transparent frame, tells it which file is
+// open, and moves Figma to each email as you step through them.
 (() => {
   if (window.__lumIsland) return;
   window.__lumIsland = true;
 
+  const PAD = 14;                 // room for the Island's shadow
   const fileKey = (href) => {
     const m = /figma\.com\/(?:design|file)\/([A-Za-z0-9]+)(?:\/branch\/([A-Za-z0-9]+))?/.exec(href);
     return m ? m[2] || m[1] : null;
   };
   const getToken = () => new Promise((res) => chrome.storage.local.get('figmaToken', (v) => res((v && v.figmaToken) || '')));
-  const setToken = (t) => chrome.storage.local.set({ figmaToken: t });
 
-  // A shadow root keeps Figma's styles and ours apart.
-  const host = document.createElement('div');
-  host.id = 'layout-usage-meter';
-  host.style.cssText = 'all:initial;position:fixed;top:0;left:0;width:0;height:0;z-index:2147483000';
-  const shadow = host.attachShadow({ mode: 'open' });
-  const css = document.createElement('link');
-  css.rel = 'stylesheet';
-  css.href = chrome.runtime.getURL('island/island.css');
-  const mount = document.createElement('div');
-  shadow.append(css, mount);
-  document.documentElement.append(host);
+  const frame = document.createElement('iframe');
+  frame.src = chrome.runtime.getURL('island/index.html?host=ext');
+  frame.title = 'Layout Usage Meter';
+  frame.setAttribute('allowtransparency', 'true');
+  frame.style.cssText = 'all:initial;position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:2147483000;border:0;background:transparent;color-scheme:normal;' +
+    `width:${226 + PAD * 2}px;height:${38 + PAD}px;opacity:0;transition:opacity .35s ease`;
+  document.documentElement.append(frame);
+  const post = (m) => frame.contentWindow && frame.contentWindow.postMessage({ lumHost: m }, '*');
 
-  // Move Figma's camera to a frame without reloading: Figma follows the
-  // node-id in its URL on history navigation.
+  // The Island animates its own shape: the frame grows at once and shrinks last.
+  let size = { w: 226, h: 38, toast: false }, shrinkT;
+  function resize(w, h, toast) {
+    const W = Math.ceil(Math.max(w, toast ? 380 : 0) + PAD * 2), H = Math.ceil(h + PAD + (toast ? 64 : 0));
+    const cw = parseFloat(frame.style.width), ch = parseFloat(frame.style.height);
+    clearTimeout(shrinkT);
+    frame.style.width = Math.max(W, cw) + 'px';
+    frame.style.height = Math.max(H, ch) + 'px';
+    if (W < cw || H < ch) shrinkT = setTimeout(() => { frame.style.width = W + 'px'; frame.style.height = H + 'px'; }, 520);
+    size = { w, h, toast };
+  }
+
+  // Move Figma's camera to a frame without reloading the file.
   function reveal(url) {
     try {
       const u = new URL(url);
-      if (fileKey(u.href) !== fileKey(location.href)) { location.assign(url); return; }
+      if (fileKey(u.href) !== fileKey(location.href)) { window.open(url, '_blank', 'noopener'); return; }
       const here = new URL(location.href);
       here.searchParams.set('node-id', u.searchParams.get('node-id'));
       history.pushState(history.state, '', here.toString());
       window.dispatchEvent(new PopStateEvent('popstate', { state: history.state }));
-    } catch { /* bad link: ignore */ }
+    } catch { /* bad link */ }
   }
 
-  import(chrome.runtime.getURL('island/island.js')).then(async ({ mountIsland }) => {
-    let token = await getToken();
-    let current = null;
-    const lum = mountIsland(mount, {
-      host: 'ext',
-      controls: false,
-      restore: false,
-      token,
-      fileUrl: location.href,
-      keyScope: () => document.activeElement === host,
-      bridge: (msg) => {
-        if (msg.type === 'reveal') reveal(msg.url);
-        else if (msg.type === 'token') { token = msg.value; setToken(token); }
-      },
-    });
-    window.__lum = lum;
+  let current = null;
+  async function sendFile(force) {
+    const key = fileKey(location.href);
+    if (!key || (key === current && !force)) return;
+    current = key;
+    post({ type: 'file', key, url: location.href.split('?')[0], token: await getToken() });
+  }
 
-    async function watch() {
-      const key = fileKey(location.href);
-      if (!key || key === current) return;
-      current = key;
-      lum.setFileUrl(location.href);
-      lum.clear();
-      if (!token) return; // the pill asks "Watch this file?"; the token is asked once
-      try { await lum.loadFigma(key, token); }
-      catch (e) { lum.go('setup'); }
-    }
-    watch();
-    // Figma is a single-page app: notice when another file opens in this tab.
-    setInterval(watch, 1500);
-    // Recount when you come back to the tab.
-    document.addEventListener('visibilitychange', () => { if (!document.hidden && token) lum.refresh(); });
+  window.addEventListener('message', (ev) => {
+    if (ev.source !== frame.contentWindow || !ev.data || !ev.data.lum) return;
+    const m = ev.data.lum;
+    if (m.type === 'ready') { frame.style.opacity = '1'; sendFile(true); }
+    else if (m.type === 'size') resize(m.w, m.h, m.toast);
+    else if (m.type === 'reveal') reveal(m.url);
+    else if (m.type === 'token') chrome.storage.local.set({ figmaToken: m.value });
   });
+
+  // Figma is a single-page app: notice when another file opens in this tab.
+  setInterval(() => sendFile(false), 1500);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) post({ type: 'refresh' }); });
+  // ⌘⇧L / Ctrl+Shift+L opens the Island from anywhere in Figma.
+  window.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'l') { e.preventDefault(); e.stopPropagation(); post({ type: 'toggle' }); frame.focus(); }
+  }, true);
 })();

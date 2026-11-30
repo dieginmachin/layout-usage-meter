@@ -32,13 +32,7 @@
 </header>
 <div id="island"></div>
 <p class="foot">Runs in this tab. Your emails are read here and never uploaded. Swaps you apply are kept as a plan in this browser; they do not change your files.</p>
-<script type="module">
-  import { mountIsland } from './island.js';
-  const p = new URLSearchParams(location.search);
-  const host = p.get('host') === 'mac' ? 'mac' : 'web';
-  if (host === 'mac') document.body.classList.add('mac');
-  if (p.get('theme')) document.documentElement.dataset.theme = p.get('theme');
-  window.lum = mountIsland(document.getElementById('island'), { host, controls: host === 'web', sample: p.has('demo') ? true : false, restore: !p.has('fresh'), token: window.__lumToken || '' });
-</script>
+<script type="module" src="boot.js"></script>
+
 </body>
 </html>

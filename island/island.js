@@ -80,7 +80,7 @@ const TEMPLATE = `
 export function mountIsland(root, opts = {}) {
   const host = opts.host || 'web';
   // Hosts outside a plain page (the Mac app, the browser extension) get messages: size, reveal, token.
-  const native = (msg) => { if (opts.bridge) { opts.bridge(msg); return true; } try { window.webkit.messageHandlers.lum.postMessage(msg); return true; } catch { return false; } };
+  const native = (msg) => { if (opts.bridge) { opts.bridge(msg); return true; } if (host === 'ext') { window.parent.postMessage({ lum: msg }, '*'); return true; } try { window.webkit.messageHandlers.lum.postMessage(msg); return true; } catch { return false; } };
   const embedded = host === 'mac' || host === 'ext';
   root.classList.add('lum', `host-${host}`);
   root.innerHTML = TEMPLATE;
@@ -345,7 +345,7 @@ export function mountIsland(root, opts = {}) {
     const W = { rest: 226, peek: 384, open: 404, focus: 404, setup: 404 }, H = { rest: 38, peek: 318, open: 580, focus: 262, setup: 400 }, st = island.dataset.s;
     const w = parseFloat(island.style.getPropertyValue('--w')) || W[st] || 226, h = parseFloat(island.style.getPropertyValue('--h')) || parseFloat(cs.getPropertyValue('--h')) || H[st] || 38;
     root.style.setProperty('--ih', h + 'px');
-    if (host === 'mac') native({ type: 'size', w, h, toast: toastEl.classList.contains('on'), state: island.dataset.s });
+    native({ type: 'size', w, h, toast: toastEl.classList.contains('on'), state: island.dataset.s });
   }
   function go(st) {
     if (st === 'setup') { setupErr = ''; }
@@ -543,6 +543,13 @@ export function mountIsland(root, opts = {}) {
   function toggle() { // ⌘⇧L
     if (!ledger.emails.length) { go(island.dataset.s === 'setup' ? 'rest' : 'setup'); return; }
     if (island.dataset.s === 'open') go('rest'); else if (focus) go('focus'); else { renderOpen(); go('open'); }
+  }
+
+  // Keep the Island as tall as its content, also when fonts or a late
+  // stylesheet (the extension's) change the size after the first paint.
+  if (typeof ResizeObserver === 'function') {
+    const ro = new ResizeObserver(() => { const st = island.dataset.s; if (st === 'peek' || st === 'focus' || st === 'setup') fit(); });
+    [Lpeek, Lfocus, Lsetup].forEach((l) => ro.observe(l));
   }
 
   /* ---------- start ---------- */

@@ -232,11 +232,13 @@
 .lum .L-peek,.lum .L-focus,.lum .L-setup{grid-template-columns:minmax(0,1fr)}
 .lum .L-peek>*,.lum .L-focus>*,.lum .L-setup>*,.lum .fh>.grow{min-width:0}
 
-/* host: the browser extension on figma.com. The Island floats over Figma's canvas
-   and never blocks it: only the pill and the toast take clicks. */
-.lum.host-ext{position:fixed;left:0;right:0;top:0;height:0;z-index:2147483000;pointer-events:none}
-.lum.host-ext .stage{background:transparent;box-shadow:none;border-radius:0;height:0;overflow:visible;pointer-events:none}
+/* host: the browser extension. The Island runs in its own transparent frame on
+   figma.com, so Figma never sees the keys typed into it. A frame cannot blur the
+   page behind it, so the glass is more opaque here. */
+.lum.host-ext{background:transparent}
+.lum.host-ext .stage{background:transparent;box-shadow:none;border-radius:0;height:100vh;overflow:visible}
 .lum.host-ext .chrome,.lum.host-ext .frames,.lum.host-ext .away-note,.lum.host-ext .ctrl,.lum.host-ext .tip,.lum.host-ext .backchip{display:none}
-.lum.host-ext .island{top:10px;pointer-events:auto}
-.lum.host-ext .toast{position:fixed;left:50%;bottom:auto;top:calc(var(--ih,38px) + 22px);transform:translate(-50%,-8px)}
-.lum.host-ext .toast.on{transform:translate(-50%,0);pointer-events:auto}
+.lum.host-ext .island{top:0;max-width:none;background:rgba(255,255,255,.94);--glassShadow:0 10px 24px -8px rgba(0,0,0,.28),0 1px 3px rgba(0,0,0,.1)}
+.lum.host-ext .toast{left:50%;bottom:auto;top:calc(var(--ih,38px) + 12px);transform:translate(-50%,-8px)}
+.lum.host-ext .toast.on{transform:translate(-50%,0)}
+@media (prefers-color-scheme:dark){.lum.host-ext .island{background:rgba(40,40,44,.94)}}
