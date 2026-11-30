@@ -49,7 +49,7 @@ test('credits: focus finds every use, suggests fresher picks, swap and undo', ()
   assert.deepEqual(suggestions(L, ef), []);
   // With a fresh template in the book, it is offered and the swap rewrites the email.
   const L2 = toLedger([...emails, { id: 'x', name: 'gift', date: '2026-01-01', modules: ['header', 'image', 'columns-3', 'footer'] }]);
-  const ef2 = { m: 'emails', n: L2.emails[0].t };
+  const ef2 = { m: 'emails', n: L2.emails[1].t };
   const pick = suggestions(L2, ef2)[0];
   assert.ok(pick);
   const er = applySwap(L2, ef2, instances(L2, ef2)[0], pick);
