@@ -1,6 +1,6 @@
 {
   "name": "layout-usage-meter",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "See which email layouts you send too often, which ones are resting, and what to send next. Open source, runs in your browser.",
   "type": "module",
   "license": "MIT",
