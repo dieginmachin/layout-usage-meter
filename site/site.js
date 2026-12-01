@@ -122,7 +122,11 @@ document.addEventListener('click', async (e) => {
   const b = e.target.closest('.copy');
   if (!b) return;
   try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
-  catch { b.textContent = 'Select and copy'; }
+  catch { // clipboard blocked: select the command so ⌘C works
+    const code = b.parentElement.querySelector('code');
+    if (code) { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = 'Press ⌘C';
+  }
   setTimeout(() => { b.textContent = 'Copy'; }, 1600);
 });
 
@@ -130,9 +134,9 @@ document.querySelectorAll('.band h2, .feat, .two > div, .plan, .node, .case, .vi
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-// Star count, only if GitHub answers. No number is shown otherwise.
+// Star count, only if GitHub answers and there is at least one. No number is shown otherwise.
 fetch('https://api.github.com/repos/dieginmachin/layout-usage-meter').then((r) => (r.ok ? r.json() : null)).then((d) => {
-  if (d && typeof d.stargazers_count === 'number') { const s = $('#stars'); s.textContent = '★ ' + d.stargazers_count; s.hidden = false; }
+  if (d && typeof d.stargazers_count === 'number' && d.stargazers_count > 0) { const s = $('#stars'); s.textContent = '★ ' + d.stargazers_count; s.hidden = false; }
 }).catch(() => {});
 
 cases();

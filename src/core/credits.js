@@ -103,8 +103,10 @@ export function suggestions(ledger, focus, opts = {}) {
   let c;
   if (focus.m === 'sections') {
     const g = familyOf(focus.n);
-    c = s.keys.filter((k) => k !== focus.n && familyOf(k) === g).sort((a, b) => s.out[a].u - s.out[b].u);
-    if (c.length < 3) c = c.concat(s.keys.filter((k) => k !== focus.n && familyOf(k) !== g && s.out[k].u === 0)).slice(0, 3);
+    const byUse = (a, b) => s.out[a].u - s.out[b].u;
+    c = s.keys.filter((k) => k !== focus.n && familyOf(k) === g && s.out[k].u < s.cap).sort(byUse);
+    // Family full: fall back to the least used layouts elsewhere that still have credits.
+    if (c.length < 3) c = c.concat(s.keys.filter((k) => k !== focus.n && familyOf(k) !== g && s.out[k].u < s.cap).sort(byUse));
   } else {
     c = s.keys.filter((k) => k !== focus.n).sort((a, b) => s.out[a].u - s.out[b].u);
   }

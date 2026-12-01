@@ -44,6 +44,13 @@ test('credits: focus finds every use, suggests fresher picks, swap and undo', ()
   assert.equal(creditStats(L, 'sections').out.hero.u, before - 1);
   undoSwap(L, rec);
   assert.equal(creditStats(L, 'sections').out.hero.u, before);
+  // A section whose whole family is spent still gets picks from other families with credits left.
+  for (const n of creditStats(L, 'sections').keys) {
+    const p = suggestions(L, { m: 'sections', n });
+    const st = creditStats(L, 'sections');
+    assert.ok(p.every((k) => st.out[k].u < st.cap), `no spent picks for ${n}`);
+    if (st.keys.some((k) => k !== n && st.out[k].u < st.cap)) assert.ok(p.length >= 1, `picks offered for ${n}`);
+  }
   // Every other template is already at its cap, so there is nothing fresher to offer.
   const ef = { m: 'emails', n: L.emails[0].t };
   assert.deepEqual(suggestions(L, ef), []);
